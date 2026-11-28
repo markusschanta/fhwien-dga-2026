@@ -28,15 +28,16 @@
   }
   if (!initial) initial = 'SELECT *\nFROM Customers';
 
-  // SQL-Modus mit zusätzlichen Schlüsselwörtern TOP und LIMIT
+  // SQL-Modus mit zusätzlichen Schlüsselwörtern TOP und LIMIT; Funktionen wie COUNT ohne
+  // Hervorhebung (wie auf den Folien: nur Schlüsselwörter pink)
   var base = CodeMirror.resolveMode('text/x-mssql');
-  CodeMirror.defineMIME('text/x-dga', Object.assign({}, base, {
-    keywords: Object.assign({}, base.keywords, {
-      top: true, limit: true, and: true, or: true, not: true, in: true, like: true,
-      between: true, is: true, null: true, distinct: true, asc: true, desc: true, as: true,
-      on: true, join: true, left: true, inner: true, outer: true, full: true, having: true
-    })
-  }));
+  var keywords = Object.assign({}, base.keywords, {
+    top: true, limit: true, and: true, or: true, not: true, in: true, like: true,
+    between: true, is: true, null: true, distinct: true, asc: true, desc: true, as: true,
+    on: true, join: true, left: true, inner: true, outer: true, full: true, having: true
+  });
+  ['count', 'sum', 'avg', 'min', 'max', 'round'].forEach(function (f) { delete keywords[f]; });
+  CodeMirror.defineMIME('text/x-dga', Object.assign({}, base, { keywords: keywords }));
 
   var editor = CodeMirror.fromTextArea(document.getElementById('sql'), {
     mode: 'text/x-dga',

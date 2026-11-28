@@ -11,8 +11,7 @@
   --accent: #503795;
   --accent-soft: #efeaf8;
   --keyword: #c2185b;
-  --string: #6d4fb3;
-  --number: #2f6f8f;
+  --value: #2e7d32;
   --error-bg: #fdecef;
   --error: #a3123f;
   color-scheme: light;
@@ -273,12 +272,14 @@ button .kbd {
 
 .CodeMirror-lines { padding: 12px 0; }
 .CodeMirror pre.CodeMirror-line { padding: 0 14px; }
+/* Farben wie auf den Folien: Schlüsselwörter pink und fett, Werte grün, Kommentare grau */
 .cm-s-default .cm-keyword { color: var(--keyword); font-weight: 700; }
-.cm-s-default .cm-builtin { color: var(--keyword); }
-.cm-s-default .cm-string { color: var(--string); }
-.cm-s-default .cm-number { color: var(--number); }
+.cm-s-default .cm-builtin { color: #3b2a70; }
+.cm-s-default .cm-string { color: var(--value); }
+.cm-s-default .cm-number { color: var(--value); }
 .cm-s-default .cm-comment { color: var(--muted); font-style: italic; }
 .cm-s-default .cm-operator { color: #3b2a70; }
+.cm-s-default .cm-bracket { color: #3b2a70; }
 .cm-s-default .cm-variable-2, .cm-s-default .cm-variable-3 { color: #3b2a70; }
 .cm-s-default .cm-atom { color: var(--keyword); font-weight: 700; }
 

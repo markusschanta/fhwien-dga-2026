@@ -67,9 +67,42 @@
   background: #f5f5f7;
 }
 
-.reveal code.hljs-keyword {
-  color: #f92672;
+/* Code-Farben (Teil 2 und 3, wie Skriptum, Cheat Sheet und SQL-Editor):
+   Schlüsselwörter pink und fett, Werte (Text, Zahlen, True/False/None) grün,
+   Kommentare grau und kursiv, alles andere (Namen, Funktionen, Operatoren) dunkel */
+.reveal code.hljs-keyword,
+.reveal .hljs-keyword {
+  color: #c2185b;
   font-weight: bold;
+}
+.reveal .hljs-string,
+.reveal .hljs-number,
+.reveal .hljs-literal {
+  color: #2e7d32;
+  font-weight: normal;
+}
+.reveal .hljs-built_in,
+.reveal .hljs-title,
+.reveal .hljs-params,
+.reveal .hljs-type,
+.reveal .hljs-variable,
+.reveal .hljs-attr,
+.reveal .hljs-attribute,
+.reveal .hljs-symbol,
+.reveal .hljs-meta,
+.reveal .hljs-name,
+.reveal .hljs-operator,
+.reveal .hljs-subst,
+.reveal .hljs-section,
+.reveal .hljs-selector-tag,
+.reveal .hljs-tag {
+  color: inherit;
+  font-weight: normal;
+}
+.reveal .hljs-comment,
+.reveal .hljs-quote {
+  color: #8f889e;
+  font-style: italic;
 }
 
 #calendar {
@@ -579,7 +612,7 @@ html.has-dga-header.dga-header-hidden .reveal {
 .reveal .recipe-kw {
   display: inline-block;
   width: 5.5em;
-  color: #f92672;
+  color: #c2185b;
   font-weight: bold;
 }
 .reveal .recipe-step {
