@@ -983,6 +983,13 @@ html.has-dga-header.dga-header-hidden .reveal {
 .reveal .slides section .fragment.dd-hl.current-fragment.dd-cell { border-color: #503795; background: #503795; color: #ffffff; }
 .reveal .slides section .fragment.dd-hl.current-fragment.dd-arrow::before { background: #503795; }
 .reveal .slides section .fragment.dd-hl.current-fragment.dd-arrow::after { border-left-color: #503795; }
+/* zweite Markierung in derselben Zelle (Wert ändern, Schlüssel prüfen) */
+.reveal .slides section .fragment.dd-mark { opacity: 1; visibility: inherit; }
+.reveal .slides section .dd-swap .fragment.dd-mark:not(.visible) { opacity: 0; visibility: hidden; }
+.reveal .dd-swap { display: inline-grid; }
+.reveal .dd-swap > span { grid-area: 1 / 1; }
+.reveal .slides section .dd-cell:has(> .dd-mark.current-fragment),
+.reveal .slides section .dd-cell:has(.dd-swap > .dd-mark.current-fragment) { border-color: #503795; background: #503795; color: #ffffff; }
 
 /* Teil 3: Verzweigung als Flussdiagramm (Schritte per Fragment) */
 .reveal svg.flow-svg { display: block; width: 100%; max-width: 1000px; height: auto; margin: 0.4em auto 0; }
@@ -1053,7 +1060,9 @@ html.has-dga-header.dga-header-hidden .reveal {
 .reveal .bs-label strong { color: #503795; }
 /* Im PDF (alle Fragmente sichtbar) nur den Endzustand zeigen */
 html.print-pdf .reveal .az-first,
-html.reveal-print .reveal .az-first { display: none !important; }
+html.reveal-print .reveal .az-first,
+html.print-pdf .reveal .print-hide,
+html.reveal-print .reveal .print-hide { display: none !important; }
 
 /* Teil 3: Ablauf der Einheit (acht Abschnitte mit Zeit für die Aufgaben) */
 .reveal ol.ablauf-steps {

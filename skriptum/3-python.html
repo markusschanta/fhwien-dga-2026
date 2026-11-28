@@ -253,14 +253,19 @@ True</pre>
 print(kunde[&quot;stadt&quot;])</code></pre>
     <p class="result-caption">Ausgabe:</p>
 <pre class="output">Graz</pre>
-    <p>Über den Schlüssel lassen sich Werte ändern und neue Paare hinzufügen:</p>
+    <p>Über den Schlüssel lassen sich Werte ändern und neue Paare hinzufügen. Ein neuer Wert kann auch auf dem bisherigen Wert aufbauen:</p>
 <pre><code class="language-python">kunde[&quot;bestellungen&quot;] = 10       # neues Paar
 kunde[&quot;stadt&quot;] = &quot;Graz-Puntigam&quot;  # Wert ändern
+kunde[&quot;bestellungen&quot;] = kunde[&quot;bestellungen&quot;] + 1  # Wert erhöhen
 print(kunde)</code></pre>
     <p class="result-caption">Ausgabe:</p>
-<pre class="output">{&#x27;name&#x27;: &#x27;Ernst Handel&#x27;, &#x27;stadt&#x27;: &#x27;Graz-Puntigam&#x27;, &#x27;land&#x27;: &#x27;Austria&#x27;, &#x27;bestellungen&#x27;: 10}</pre>
+<pre class="output">{&#x27;name&#x27;: &#x27;Ernst Handel&#x27;, &#x27;stadt&#x27;: &#x27;Graz-Puntigam&#x27;, &#x27;land&#x27;: &#x27;Austria&#x27;, &#x27;bestellungen&#x27;: 11}</pre>
+    <p><code>in</code> prüft, ob es einen <strong>Schlüssel</strong> gibt. Ein Zugriff auf einen fehlenden Schlüssel würde dagegen einen <code>KeyError</code> auslösen:</p>
+<pre><code class="language-python">print(&quot;land&quot; in kunde, &quot;plz&quot; in kunde)</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">True False</pre>
     <p>Schematisch: Jeder Schlüssel verweist auf genau einen Wert. Eine Zuweisung an einen bestehenden Schlüssel ersetzt dessen Wert, eine Zuweisung an einen neuen Schlüssel fügt ein Paar hinzu:</p>
-    <div class="dict-viz"><div class="dd-keywrap"><div class="dd-col dd-keys"><div class="dd-head">Schlüssel</div><div class="dd-cell ">&quot;name&quot;</div><div class="dd-cell hl">&quot;stadt&quot;</div><div class="dd-cell ">&quot;land&quot;</div><div class="dd-cell new">&quot;bestellungen&quot;</div></div><div class="dd-name">kunde</div></div><div class="dd-col"><div class="dd-head"></div><div class="dd-arrow "></div><div class="dd-arrow hl"></div><div class="dd-arrow "></div><div class="dd-arrow new"></div></div><div class="dd-col"><div class="dd-head">Werte</div><div class="dd-cell ">&quot;Ernst Handel&quot;</div><div class="dd-cell hl">&quot;Graz-Puntigam&quot;</div><div class="dd-cell ">&quot;Austria&quot;</div><div class="dd-cell new">10</div></div></div>
+    <div class="dict-viz"><div class="dd-keywrap"><div class="dd-col dd-keys"><div class="dd-head">Schlüssel</div><div class="dd-cell ">&quot;name&quot;</div><div class="dd-cell hl">&quot;stadt&quot;</div><div class="dd-cell ">&quot;land&quot;</div><div class="dd-cell new">&quot;bestellungen&quot;</div></div><div class="dd-name">kunde</div></div><div class="dd-col"><div class="dd-head"></div><div class="dd-arrow "></div><div class="dd-arrow hl"></div><div class="dd-arrow "></div><div class="dd-arrow new"></div></div><div class="dd-col"><div class="dd-head">Werte</div><div class="dd-cell ">&quot;Ernst Handel&quot;</div><div class="dd-cell hl">&quot;Graz-Puntigam&quot;</div><div class="dd-cell ">&quot;Austria&quot;</div><div class="dd-cell new">11</div></div></div>
     <p class="sv-legend-line"><span class="sv-legend new">geändert</span><span class="sv-legend added">hinzugefügt</span></p>
     <p>Ein Dictionary entspricht einer <strong>Zeile einer Tabelle</strong>, die Schlüssel entsprechen den Spaltennamen. Eine <strong>Liste von Dictionaries</strong> entspricht folglich einer vollständigen Tabelle:</p>
 <pre><code class="language-python">kunden = [

@@ -276,6 +276,8 @@ kunde = {&quot;name&quot;: &quot;Ernst Handel&quot;, &quot;stadt&quot;: &quot;Gr
 
 kunde[&quot;stadt&quot;]              # &quot;Graz&quot;
 kunde[&quot;bestellungen&quot;] = 10  # neues Paar hinzufügen
+kunde[&quot;bestellungen&quot;] = kunde[&quot;bestellungen&quot;] + 1  # 11
+&quot;stadt&quot; in kunde            # True: Schlüssel vorhanden
 </code></pre>
           <ul>
             <li class="fragment">Ein Dictionary speichert <strong>Schlüssel-Wert-Paare</strong></li>
@@ -288,13 +290,15 @@ kunde[&quot;bestellungen&quot;] = 10  # neues Paar hinzufügen
             <div class="dd-line fragment dd-step" data-fragment-index="1"><code>kunde = {&quot;name&quot;: &quot;Ernst Handel&quot;, &quot;stadt&quot;: &quot;Graz&quot;}</code></div>
             <div class="dd-line fragment dd-step" data-fragment-index="2"><code>kunde[&quot;stadt&quot;]</code><span class="dd-res fragment" data-fragment-index="2">→ &quot;Graz&quot;</span></div>
             <div class="dd-line fragment dd-step" data-fragment-index="3"><code>kunde[&quot;bestellungen&quot;] = 10</code></div>
+            <div class="dd-line fragment dd-step" data-fragment-index="4"><code>kunde[&quot;bestellungen&quot;] = kunde[&quot;bestellungen&quot;] + 1</code></div>
+            <div class="dd-line fragment dd-step" data-fragment-index="5"><code>&quot;stadt&quot; in kunde</code><span class="dd-res fragment" data-fragment-index="5">→ True</span></div>
           </div>
           <div class="dict-diagram fragment" data-fragment-index="1">
             <div class="dd-keywrap">
               <div class="dd-col dd-keys">
                 <div class="dd-head">Schlüssel</div>
                 <div class="dd-cell">&quot;name&quot;</div>
-                <div class="dd-cell fragment dd-hl" data-fragment-index="2">&quot;stadt&quot;</div>
+                <div class="dd-cell fragment dd-hl" data-fragment-index="2"><span class="fragment dd-mark" data-fragment-index="5">&quot;stadt&quot;</span></div>
                 <div class="dd-cell fragment dd-new" data-fragment-index="3">&quot;bestellungen&quot;</div>
               </div>
               <div class="dd-name">kunde</div>
@@ -309,10 +313,10 @@ kunde[&quot;bestellungen&quot;] = 10  # neues Paar hinzufügen
               <div class="dd-head">Werte</div>
               <div class="dd-cell">&quot;Ernst Handel&quot;</div>
               <div class="dd-cell fragment dd-hl" data-fragment-index="2">&quot;Graz&quot;</div>
-              <div class="dd-cell fragment dd-new" data-fragment-index="3">10</div>
+              <div class="dd-cell fragment dd-new" data-fragment-index="3"><span class="dd-swap"><span class="fragment fade-out print-hide" data-fragment-index="4">10</span><span class="fragment dd-mark" data-fragment-index="4">11</span></span></div>
             </div>
           </div>
-          <p class="lv-legend-line"><span class="sv-legend new">gelesen</span> <span class="sv-legend added">hinzugefügt</span></p>
+          <p class="lv-legend-line"><span class="sv-legend new">gelesen oder geändert</span> <span class="sv-legend added">hinzugefügt</span></p>
         </section>
         <section id="nb-3">
           <h2>Notebook</h2>
@@ -626,9 +630,9 @@ pd.read_sql_query(SQL, db)
         <section id="abschluss-gruppenuebung">
           <h2>Gruppenübung 1</h2>
           <ul>
-            <li>SQL-Abfragen und Python-Funktionen in einem Colab-Notebook</li>
-            <li>Testfälle wie im Übungsnotebook</li>
-            <li>Angabe und Abgabe über Moodle, Abgabe bis So. 13.12.2026</li>
+            <li>SQL-Abfragen und Python-Funktionen<br>in einem Colab-Notebook</li>
+            <li>Testfälle wie im Übungsnotebook,<br>dazu zwei kurze Interpretationen</li>
+            <li>Angabe und Abgabe über Moodle,<br>Abgabe bis So.&nbsp;13.12.2026</li>
           </ul>
         </section>
         <section id="abschluss-naechste-schritte">
