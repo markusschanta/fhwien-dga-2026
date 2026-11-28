@@ -810,7 +810,8 @@ html.has-dga-header.dga-header-hidden .reveal {
   background: #f5f5f7;
   text-align: left;
 }
-.reveal .lv-row { display: flex; align-items: center; gap: 1em; margin: 0.12em 0; }
+.reveal .lv-row { display: flex; align-items: center; gap: 0.6em; margin: 0; border-bottom: 1px solid #e3dfeb; }
+.reveal .lv-row:last-child { border-bottom: none; }
 .reveal .lv-code {
   flex: none;
   width: 25.5em;
@@ -819,17 +820,17 @@ html.has-dga-header.dga-header-hidden .reveal {
   color: #3b2a70;
   white-space: pre;
 }
-.reveal .lv-list { flex: none; display: flex; align-items: center; gap: 0.2em; }
+.reveal .lv-list { flex: 1 1 auto; display: flex; align-items: center; gap: 0.2em; }
 .reveal .lv-box {
   position: relative;
   display: inline-block;
-  width: 3.2em;
-  padding: 0.55em 0;
+  margin: 1.4em 0;
+  padding: 0.35em 0.5em;
   border-radius: 6px;
   background: #e6e3ec;
   color: #6b6479;
   font-family: Menlo, Consolas, monospace;
-  font-size: 0.56em;
+  font-size: 0.45em;
   font-weight: 700;
   text-align: center;
 }
@@ -837,22 +838,43 @@ html.has-dga-header.dga-header-hidden .reveal {
 .reveal .lv-box.new { background: #c2185b; color: #ffffff; }
 .reveal .lv-i, .reveal .lv-j {
   position: absolute;
-  left: 0.35em;
-  font-size: 0.62em;
+  left: 0;
+  right: 0;
+  color: #6b6479;
+  font-size: 0.8em;
   font-weight: 400;
   line-height: 1;
+  text-align: center;
 }
-.reveal .lv-i { top: 0.15em; }
-.reveal .lv-j { bottom: 0.15em; opacity: 0.75; }
+.reveal .lv-i { top: -1.25em; }
+.reveal .lv-j { bottom: -1.25em; color: #8f889e; }
+.reveal .lv-box.hl .lv-i, .reveal .lv-box.hl .lv-j { color: #503795; font-weight: 700; }
+.reveal .lv-box.new .lv-i, .reveal .lv-box.new .lv-j { color: #c2185b; font-weight: 700; }
+/* eckige Klammern als Linien, 1.4em hoch, mittig zu den Kästchen */
+.reveal .lv-br {
+  flex: none;
+  align-self: center;
+  box-sizing: border-box;
+  width: 0.3em;
+  height: 1.4em;
+  border: 3px solid #8f889e;
+  color: transparent;
+  overflow: hidden;
+  line-height: 1.4em;
+}
+.reveal .lv-list > .lv-br:first-child { border-right: none; margin-right: 0.15em; }
+.reveal .lv-list > .lv-br:not(:first-child) { border-left: none; margin-left: 0.15em; }
 .reveal .lv-res {
   white-space: nowrap;
-  margin-left: 0.5em;
+  margin-left: auto;
+  padding-left: 0.8em;
+  text-align: right;
   color: #503795;
   font-family: Menlo, Consolas, monospace;
   font-size: 0.55em;
   font-weight: 700;
 }
-.reveal p.lv-legend-line { margin: 0.3em 0 0; font-size: 0.55em; }
+.reveal p.lv-legend-line { margin: 0.75em 0 0; font-size: 0.55em; }
 .reveal .lv-key {
   display: inline-block;
   padding: 0 0.4em;
@@ -862,3 +884,195 @@ html.has-dga-header.dga-header-hidden .reveal {
 }
 .reveal .sv-legend.added { background: #c2185b; color: #ffffff; }
 .reveal pre.shared-code { width: fit-content; padding: 0 1em; margin: 0 auto 0.3em; }
+
+/* Teil 3: Steckbrief mit Logo */
+.reveal .logo-layout { display: flex; align-items: center; justify-content: center; gap: 2em; width: 120%; margin-left: -10%; }
+.reveal .logo-layout > ul { flex: 0 1 auto; margin: 0; }
+.reveal img.python-logo { flex: none; width: 4.6em; height: auto; margin: 0; }
+
+/* Teil 3: Variablenübersicht in Colab (Schema) */
+.reveal .var-panel {
+  flex: 0 0 46%;
+  padding: 0.6em 0.9em 0.5em;
+  border: 1px solid #ddd4f0;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(80, 55, 149, 0.12);
+  text-align: left;
+}
+.reveal .vp-title { margin-bottom: 0.4em; color: #333333; font-size: 0.62em; font-weight: 700; }
+.reveal .vp-icon { color: #503795; font-family: Menlo, Consolas, monospace; }
+.reveal table.vp-table { width: 100%; margin: 0; border-collapse: collapse; font-size: 0.55em; }
+.reveal table.vp-table th,
+.reveal table.vp-table td { padding: 0.35em 0.6em; border-bottom: 1px solid #e5e1ef; text-align: left; }
+.reveal table.vp-table th { border-bottom: 2px solid #503795; color: #503795; }
+.reveal table.vp-table td { font-family: Menlo, Consolas, monospace; color: #3b2a70; }
+.reveal table.vp-table td:nth-child(2) { color: #8f889e; }
+.reveal table.vp-table td:nth-child(3) { font-weight: 700; }
+.reveal p.vp-note { margin: 0.6em 0 0; color: #8f889e; font-size: 0.45em; }
+
+/* Teil 3: Dictionary als Schema: Schlüssel in einer Box, Pfeile auf die Werte */
+.reveal .dd-code {
+  display: inline-block;
+  margin: 0 0 0.5em;
+  padding: 0.45em 0.9em;
+  border-radius: 15px;
+  background: #f5f5f7;
+  text-align: left;
+}
+.reveal .dd-line {
+  padding: 0.1em 0.4em;
+  border-radius: 6px;
+  font-size: 0.52em;
+  line-height: 1.5;
+}
+.reveal .dd-line code { color: #3b2a70; font-family: Menlo, Consolas, monospace; white-space: pre; }
+.reveal .dd-res { margin-left: 1em; color: #503795; font-family: Menlo, Consolas, monospace; font-weight: 700; }
+/* immer sichtbar, nur hervorgehoben, solange der Schritt aktuell ist */
+.reveal .slides section .fragment.dd-step,
+.reveal .slides section .fragment.dd-hl { opacity: 1; visibility: inherit; }
+.reveal .slides section .fragment.dd-step.current-fragment { background: #e6dff5; }
+.reveal .dict-diagram {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  font-size: 0.5em;
+}
+.reveal .dd-keywrap { display: flex; flex-direction: column; align-items: center; }
+.reveal .dd-col { display: flex; flex-direction: column; gap: 0.5em; padding: 0.6em 0.9em 0.9em; }
+.reveal .dd-keys { border-radius: 14px; background: #e9e5f2; }
+.reveal .dd-head { height: 1.3em; color: #6b6479; font-size: 0.85em; font-weight: 700; text-align: center; }
+.reveal .dd-name { margin-top: 0.4em; color: #3b2a70; font-family: Menlo, Consolas, monospace; font-weight: 700; }
+.reveal .dd-cell {
+  box-sizing: border-box;
+  height: 2.2em;
+  padding: 0 0.9em;
+  border: 2px solid #a89bc9;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #3b2a70;
+  font-family: Menlo, Consolas, monospace;
+  font-weight: 700;
+  line-height: calc(2.2em - 4px);
+  text-align: left;
+  white-space: nowrap;
+}
+.reveal .dd-arrow { position: relative; width: 4em; height: 2.2em; }
+.reveal .dd-arrow::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0.7em;
+  top: calc(50% - 2px);
+  height: 4px;
+  border-radius: 2px;
+  background: #8f889e;
+}
+.reveal .dd-arrow::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: calc(50% - 0.45em);
+  border-top: 0.45em solid transparent;
+  border-bottom: 0.45em solid transparent;
+  border-left: 0.8em solid #8f889e;
+}
+.reveal .dd-cell.dd-new { border-color: #c2185b; background: #c2185b; color: #ffffff; }
+.reveal .dd-arrow.dd-new::before { background: #c2185b; }
+.reveal .dd-arrow.dd-new::after { border-left-color: #c2185b; }
+.reveal .slides section .fragment.dd-hl.current-fragment.dd-cell { border-color: #503795; background: #503795; color: #ffffff; }
+.reveal .slides section .fragment.dd-hl.current-fragment.dd-arrow::before { background: #503795; }
+.reveal .slides section .fragment.dd-hl.current-fragment.dd-arrow::after { border-left-color: #503795; }
+
+/* Teil 3: Verzweigung als Flussdiagramm (Schritte per Fragment) */
+.reveal svg.flow-svg { display: block; width: 100%; max-width: 1000px; height: auto; margin: 0.4em auto 0; }
+.reveal p.flow-note { margin: 0.4em 0 0; color: #503795; font-size: 0.55em; font-weight: 700; }
+
+/* Teil 3: Schleife, ein Durchlauf pro Zeile (wie .list-viz) */
+.reveal .loop-viz {
+  display: inline-block;
+  padding: 0.4em 0.9em;
+  border-radius: 15px;
+  background: #f5f5f7;
+  text-align: left;
+}
+.reveal .lp-row {
+  display: grid;
+  grid-template-columns: 3.8em auto 3em 6.8em;
+  align-items: center;
+  column-gap: 0.8em;
+  padding: 0.15em 0;
+  border-bottom: 1px solid #e3dfeb;
+}
+.reveal .lp-row:last-child { border-bottom: none; }
+.reveal .lp-n { color: #6b6479; font-size: 0.5em; font-weight: 700; }
+.reveal .lp-head > span { color: #8f889e; font-family: Menlo, Consolas, monospace; font-size: 0.45em; font-weight: 700; }
+.reveal .lp-head > .lp-list { padding-left: 1.2em; }
+.reveal .loop-viz .lp-list { display: flex; flex: none; align-items: center; gap: 0.2em; }
+.reveal .loop-viz .lv-box { margin: 0.35em 0; }
+.reveal .lp-var { text-align: center; }
+.reveal .lp-var .sv-chip { width: auto; padding: 0.15em 0.5em; font-size: 0.5em; }
+.reveal code.lp-out { color: #3b2a70; font-size: 0.5em; white-space: nowrap; }
+.reveal .lp-done { grid-column: 2 / -1; color: #503795; font-size: 0.5em; font-weight: 700; }
+
+/* Teil 3: Alles zusammen, Ablauf wie im Debugger (Zeilenmarke und Zustand je Schritt) */
+.reveal .az-layout { display: flex; align-items: flex-start; justify-content: center; gap: 1.2em; text-align: left; }
+.reveal .az-code { position: relative; padding: 0.7em 1em; border-radius: 15px; background: #f5f5f7; font-size: 0.5em; }
+.reveal .az-marks { position: absolute; top: 0.7em; left: 0.5em; right: 0.5em; }
+.reveal .az-mark { position: absolute; left: 0; right: 0; border-left: 4px solid #503795; border-radius: 4px; background: #e6dff5; }
+.reveal .az-lines { position: relative; }
+.reveal .az-line { height: 1.6em; color: #3b2a70; font-family: Menlo, Consolas, monospace; line-height: 1.6em; white-space: pre; }
+.reveal .az-state { width: 25em; font-size: 0.5em; }
+/* Schritte liegen übereinander: oben ausgerichtet, volle Breite, damit nichts springt */
+.reveal .az-state.r-stack > div { width: 100%; margin: 0; align-self: start; }
+.reveal .az-box:first-child { margin-top: 0; }
+.reveal .az-note { margin-top: 0.7em; color: #503795; font-weight: 700; line-height: 1.4; }
+.reveal .az-box { margin-top: 0.5em; padding: 0.4em 0.7em; border: 2px solid #e3dfeb; border-radius: 10px; background: #ffffff; }
+.reveal .az-func.active { border-color: #503795; }
+.reveal .az-title { margin-bottom: 0.2em; color: #8f889e; font-size: 0.85em; font-weight: 700; }
+.reveal .az-var { display: flex; align-items: center; justify-content: space-between; gap: 0.8em; margin: 0.25em 0; }
+.reveal .az-var > code { color: #3b2a70; font-weight: 700; }
+.reveal .az-val { min-width: 3em; padding: 0.1em 0.5em; border-radius: 6px; font-family: Menlo, Consolas, monospace; font-weight: 700; text-align: center; white-space: nowrap; }
+.reveal .az-val.new { background: #503795; color: #ffffff; }
+.reveal .az-val.kept { background: #e6e3ec; color: #6b6479; }
+.reveal .az-val.empty { box-sizing: border-box; height: 1.5em; border: 1px dashed #ddd4f0; }
+.reveal .az-ret { color: #6b6479; }
+.reveal .az-off { color: #8f889e; font-style: italic; }
+.reveal .az-out { color: #3b2a70; font-family: Menlo, Consolas, monospace; }
+.reveal .az-out.new { color: #503795; font-weight: 700; }
+
+/* Teil 3: Bausteine im Überblick, derselbe Code mit Klammern je Baustein */
+.reveal .bs-layout { display: flex; justify-content: center; text-align: left; }
+.reveal .bs-code { position: relative; margin: 0.3em 15em 0; padding: 0.7em 1em; border-radius: 15px; background: #f5f5f7; font-size: 0.5em; }
+.reveal .bs-br { position: absolute; width: 0.7em; margin-top: 0.7em; border: 3px solid #503795; }
+.reveal .bs-br.left { right: calc(100% + 0.6em); border-right: none; }
+.reveal .bs-br.right { left: calc(100% + 0.6em); border-left: none; }
+.reveal .bs-label { position: absolute; top: 50%; transform: translateY(-50%); color: #4d4d4d; font-size: 1.05em; line-height: 1.35; white-space: nowrap; }
+.reveal .bs-br.left .bs-label { right: calc(100% + 0.6em); text-align: right; }
+.reveal .bs-br.right .bs-label { left: calc(100% + 0.6em); }
+.reveal .bs-label strong { color: #503795; }
+/* Im PDF (alle Fragmente sichtbar) nur den Endzustand zeigen */
+html.print-pdf .reveal .az-first,
+html.reveal-print .reveal .az-first { display: none !important; }
+
+/* Teil 3: Ablauf der Einheit (acht Abschnitte mit Zeit für die Aufgaben) */
+.reveal ol.ablauf-steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(4, auto);
+  grid-template-columns: repeat(2, 20em);
+  justify-content: center;
+  gap: 0.45em 1.2em;
+  margin: 0.6em auto 0;
+  padding: 0;
+  font-size: 0.6em;
+  list-style: none;
+}
+.reveal ol.ablauf-steps li { display: flex; align-items: center; gap: 0.6em; margin: 0; padding: 0.45em 0.8em; border-radius: 10px; background: #f5f5f7; }
+.reveal .ab-nr {
+  display: inline-flex; flex: none; align-items: center; justify-content: center;
+  width: 1.6em; height: 1.6em; border-radius: 50%; background: #503795; color: #ffffff; font-weight: 700;
+}
+.reveal .ab-min { margin-left: auto; color: #8f889e; font-size: 0.85em; white-space: nowrap; }
+.reveal .ab-min::after { content: " Min."; }
+.reveal p.ablauf-note { margin-top: 0.8em; color: #6b6479; font-size: 0.5em; }

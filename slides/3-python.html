@@ -29,18 +29,44 @@
 
         </textarea>
       </section>
+      <section data-abschnitt="Organisation">
+        <section data-state="no-header" id="kalender"
+          data-markdown="assets/1-calendar.md"
+          data-separator="^\n\n\n"
+          data-separator-vertical="^\n\n"
+          data-separator-notes="^Note:"
+          data-charset="utf-8">
+        </section>
+        <section id="ablauf">
+          <h2>Ablauf</h2>
+          <ol class="ablauf-steps">
+            <li><span class="ab-nr">1</span>Variablen und Datentypen<span class="ab-min">10</span></li>
+            <li><span class="ab-nr">2</span>Vergleiche<span class="ab-min">10</span></li>
+            <li><span class="ab-nr">3</span>Listen und Dictionaries<span class="ab-min">15</span></li>
+            <li><span class="ab-nr">4</span>Verzweigungen<span class="ab-min">15</span></li>
+            <li><span class="ab-nr">5</span>Schleifen<span class="ab-min">15</span></li>
+            <li><span class="ab-nr">6</span>Funktionen<span class="ab-min">20</span></li>
+            <li><span class="ab-nr">7</span>Fehlermeldungen<span class="ab-min">5</span></li>
+            <li><span class="ab-nr">8</span>SQL aus Python<span class="ab-min">10</span></li>
+          </ol>
+          <p class="ablauf-note">Je Abschnitt: kurze Erklärung, dann Aufgaben im Notebook<br>(Minuten = Zeit für die Aufgaben)</p>
+        </section>
+      </section>
+
       <section data-abschnitt="Einstieg">
         <section id="python-ueberblick">
           <h2>Python im Überblick</h2>
-          <ul>
-            <li>1991 von Guido van Rossum veröffentlicht</li>
-            <li>Name nach der Comedy-Gruppe Monty Python</li>
-            <li>Open Source und kostenlos</li>
-            <li>Python 3 seit 2008, jährlich eine neue Unterversion</li>
-            <li>Interpretiert: Anweisung für Anweisung</li>
-            <li>Einsatz: Datenanalyse, KI, Automatisierung, Web</li>
-            <li>Eine der meistverwendeten Programmiersprachen</li>
-          </ul>
+          <div class="logo-layout">
+            <ul>
+              <li>1991 von Guido van Rossum veröffentlicht</li>
+              <li>Open Source und kostenlos</li>
+              <li>Python 3 seit 2008, jährlich eine neue Unterversion</li>
+              <li>Interpretiert: Anweisung für Anweisung</li>
+              <li>Einsatz: Datenanalyse, KI, Automatisierung, Web</li>
+              <li>Eine der meistverwendeten Programmiersprachen</li>
+            </ul>
+            <img class="python-logo" data-src="assets/3-1-python-logo.svg" alt="Python-Logo">
+          </div>
         </section>
         <section id="tiobe">
           <h2>TIOBE-Index</h2>
@@ -55,7 +81,7 @@
             <li class="fragment">Daten aus Datenbanken, CSV, Excel und Web</li>
             <li class="fragment">Einmal schreiben, beliebig oft ausführen</li>
             <li class="fragment">Gut lesbar, viele fertige Bibliotheken</li>
-            <li class="fragment">Danach: pandas (Teil 4) und Altair (Teil 5)</li>
+            <li class="fragment">Vorschau: pandas (Teil 4) und Altair (Teil 5)</li>
           </ul>
         </section>
       </section>
@@ -64,7 +90,7 @@
         <section data-state="no-header" id="colab">
           <h2>Notebooks in Google Colab</h2>
           <div class="shot-layout">
-            <img class="shot" data-src="assets/3-1-1-colab-notebook.png" alt="Notebook in Google Colab mit Menüleiste, Textzelle und Codezellen mit Ausgabe">
+            <img class="shot" data-src="assets/3-2-1-colab-notebook.png" alt="Notebook in Google Colab mit Menüleiste, Textzelle und Codezellen mit Ausgabe">
             <ul>
               <li><strong>Textzellen</strong> und <strong>Codezellen</strong></li>
               <li class="fragment"><strong>Shift + Enter</strong> führt eine Zelle aus, die Ausgabe steht darunter</li>
@@ -82,7 +108,7 @@
               <li>Vor den ersten Aufgaben: Zelle <strong>Tests vorbereiten</strong> ausführen</li>
               <li>Lösungen: eingeklappte Zellen <strong>💡 Lösung</strong>, Doppelklick zeigt den Code</li>
             </ol>
-            <img class="shot shot-small" data-src="assets/3-1-2-colab-datei.png" alt="Menü Datei in Colab mit dem Eintrag Kopie in Drive speichern">
+            <img class="shot shot-small" data-src="assets/3-2-2-colab-datei.png" alt="Menü Datei in Colab mit dem Eintrag Kopie in Drive speichern">
           </div>
         </section>
       </section>
@@ -116,6 +142,29 @@ umsatz = preis * menge
             <li class="fragment">Anweisungen laufen <strong>der Reihe nach</strong> und verändern den Zustand</li>
             <li class="fragment"><code>umsatz</code> rechnet sich <strong>nicht</strong> von selbst neu (Schritt 4)</li>
           </ul>
+        </section>
+        <section data-state="no-header" id="variablen-uebersicht">
+          <h2>Variablen in Colab ansehen</h2>
+          <div class="shot-layout">
+            <div class="var-panel" role="img" aria-label="Schema der Variablenübersicht in Colab mit den Variablen menge, preis und umsatz">
+              <div class="vp-title"><span class="vp-icon">{ }</span> Variablen</div>
+              <table class="vp-table">
+                <thead><tr><th>Name</th><th>Typ</th><th>Wert</th></tr></thead>
+                <tbody>
+                  <tr><td>menge</td><td>int</td><td>5</td></tr>
+                  <tr><td>preis</td><td>int</td><td>20</td></tr>
+                  <tr><td>umsatz</td><td>int</td><td>100</td></tr>
+                </tbody>
+              </table>
+              <p class="vp-note">Stand nach der Zelle aus „Reihenfolge der Anweisungen“</p>
+            </div>
+            <ul>
+              <li>Unten links: <strong>{ } Variablen</strong> öffnet die Übersicht</li>
+              <li class="fragment">Alle Variablen mit <strong>Name, Typ und aktuellem Wert</strong></li>
+              <li class="fragment">Zeigt den Zustand nach den bisher ausgeführten Zellen</li>
+              <li class="fragment">Hilft bei <code>NameError</code> und unerwarteten Ergebnissen</li>
+            </ul>
+          </div>
         </section>
         <section id="datentypen">
           <h2>Datentypen</h2>
@@ -211,14 +260,14 @@ max(bestellwerte)          # auch sum, min, sorted
         <section data-state="no-header" id="listen-index">
           <h2>Zugriff über den Index</h2>
           <div class="list-viz">
-              <div class="lv-row"><code class="lv-code">bestellwerte = [120.5, 89.9, 230.0, 45.0]</code><span class="lv-list fragment"><span class="lv-box"><span class="lv-i">0</span>120.5<span class="lv-j">-4</span></span><span class="lv-box"><span class="lv-i">1</span>89.9<span class="lv-j">-3</span></span><span class="lv-box"><span class="lv-i">2</span>230.0<span class="lv-j">-2</span></span><span class="lv-box"><span class="lv-i">3</span>45.0<span class="lv-j">-1</span></span><span class="lv-res"></span></span></div>
-              <div class="lv-row"><code class="lv-code">bestellwerte[0]</code><span class="lv-list fragment"><span class="lv-box hl"><span class="lv-i">0</span>120.5<span class="lv-j">-4</span></span><span class="lv-box"><span class="lv-i">1</span>89.9<span class="lv-j">-3</span></span><span class="lv-box"><span class="lv-i">2</span>230.0<span class="lv-j">-2</span></span><span class="lv-box"><span class="lv-i">3</span>45.0<span class="lv-j">-1</span></span><span class="lv-res">→ 120.5</span></span></div>
-              <div class="lv-row"><code class="lv-code">bestellwerte[-1]</code><span class="lv-list fragment"><span class="lv-box"><span class="lv-i">0</span>120.5<span class="lv-j">-4</span></span><span class="lv-box"><span class="lv-i">1</span>89.9<span class="lv-j">-3</span></span><span class="lv-box"><span class="lv-i">2</span>230.0<span class="lv-j">-2</span></span><span class="lv-box hl"><span class="lv-i">3</span>45.0<span class="lv-j">-1</span></span><span class="lv-res">→ 45.0</span></span></div>
-              <div class="lv-row"><code class="lv-code">len(bestellwerte)</code><span class="lv-list fragment"><span class="lv-box"><span class="lv-i">0</span>120.5<span class="lv-j">-4</span></span><span class="lv-box"><span class="lv-i">1</span>89.9<span class="lv-j">-3</span></span><span class="lv-box"><span class="lv-i">2</span>230.0<span class="lv-j">-2</span></span><span class="lv-box"><span class="lv-i">3</span>45.0<span class="lv-j">-1</span></span><span class="lv-res">→ 4</span></span></div>
-              <div class="lv-row"><code class="lv-code">bestellwerte.append(99.0)</code><span class="lv-list fragment"><span class="lv-box"><span class="lv-i">0</span>120.5<span class="lv-j">-5</span></span><span class="lv-box"><span class="lv-i">1</span>89.9<span class="lv-j">-4</span></span><span class="lv-box"><span class="lv-i">2</span>230.0<span class="lv-j">-3</span></span><span class="lv-box"><span class="lv-i">3</span>45.0<span class="lv-j">-2</span></span><span class="lv-box new"><span class="lv-i">4</span>99.0<span class="lv-j">-1</span></span><span class="lv-res"></span></span></div>
-              <div class="lv-row"><code class="lv-code">max(bestellwerte)</code><span class="lv-list fragment"><span class="lv-box"><span class="lv-i">0</span>120.5<span class="lv-j">-5</span></span><span class="lv-box"><span class="lv-i">1</span>89.9<span class="lv-j">-4</span></span><span class="lv-box hl"><span class="lv-i">2</span>230.0<span class="lv-j">-3</span></span><span class="lv-box"><span class="lv-i">3</span>45.0<span class="lv-j">-2</span></span><span class="lv-box"><span class="lv-i">4</span>99.0<span class="lv-j">-1</span></span><span class="lv-res">→ 230.0</span></span></div>
+              <div class="lv-row"><code class="lv-code">bestellwerte = [120.5, 89.9, 230.0, 45.0]</code><span class="lv-list fragment"><span class="lv-br">[</span><span class="lv-box"><span class="lv-i">0</span>120.5<span class="lv-j">-4</span></span><span class="lv-box"><span class="lv-i">1</span>89.9<span class="lv-j">-3</span></span><span class="lv-box"><span class="lv-i">2</span>230.0<span class="lv-j">-2</span></span><span class="lv-box"><span class="lv-i">3</span>45.0<span class="lv-j">-1</span></span><span class="lv-br">]</span><span class="lv-res"></span></span></div>
+              <div class="lv-row"><code class="lv-code">bestellwerte[0]</code><span class="lv-list fragment"><span class="lv-br">[</span><span class="lv-box hl"><span class="lv-i">0</span>120.5<span class="lv-j">-4</span></span><span class="lv-box"><span class="lv-i">1</span>89.9<span class="lv-j">-3</span></span><span class="lv-box"><span class="lv-i">2</span>230.0<span class="lv-j">-2</span></span><span class="lv-box"><span class="lv-i">3</span>45.0<span class="lv-j">-1</span></span><span class="lv-br">]</span><span class="lv-res">→ 120.5</span></span></div>
+              <div class="lv-row"><code class="lv-code">bestellwerte[-1]</code><span class="lv-list fragment"><span class="lv-br">[</span><span class="lv-box"><span class="lv-i">0</span>120.5<span class="lv-j">-4</span></span><span class="lv-box"><span class="lv-i">1</span>89.9<span class="lv-j">-3</span></span><span class="lv-box"><span class="lv-i">2</span>230.0<span class="lv-j">-2</span></span><span class="lv-box hl"><span class="lv-i">3</span>45.0<span class="lv-j">-1</span></span><span class="lv-br">]</span><span class="lv-res">→ 45.0</span></span></div>
+              <div class="lv-row"><code class="lv-code">len(bestellwerte)</code><span class="lv-list fragment"><span class="lv-br">[</span><span class="lv-box"><span class="lv-i">0</span>120.5<span class="lv-j">-4</span></span><span class="lv-box"><span class="lv-i">1</span>89.9<span class="lv-j">-3</span></span><span class="lv-box"><span class="lv-i">2</span>230.0<span class="lv-j">-2</span></span><span class="lv-box"><span class="lv-i">3</span>45.0<span class="lv-j">-1</span></span><span class="lv-br">]</span><span class="lv-res">→ 4</span></span></div>
+              <div class="lv-row"><code class="lv-code">bestellwerte.append(99.0)</code><span class="lv-list fragment"><span class="lv-br">[</span><span class="lv-box"><span class="lv-i">0</span>120.5<span class="lv-j">-5</span></span><span class="lv-box"><span class="lv-i">1</span>89.9<span class="lv-j">-4</span></span><span class="lv-box"><span class="lv-i">2</span>230.0<span class="lv-j">-3</span></span><span class="lv-box"><span class="lv-i">3</span>45.0<span class="lv-j">-2</span></span><span class="lv-box new"><span class="lv-i">4</span>99.0<span class="lv-j">-1</span></span><span class="lv-br">]</span><span class="lv-res"></span></span></div>
+              <div class="lv-row"><code class="lv-code">max(bestellwerte)</code><span class="lv-list fragment"><span class="lv-br">[</span><span class="lv-box"><span class="lv-i">0</span>120.5<span class="lv-j">-5</span></span><span class="lv-box"><span class="lv-i">1</span>89.9<span class="lv-j">-4</span></span><span class="lv-box hl"><span class="lv-i">2</span>230.0<span class="lv-j">-3</span></span><span class="lv-box"><span class="lv-i">3</span>45.0<span class="lv-j">-2</span></span><span class="lv-box"><span class="lv-i">4</span>99.0<span class="lv-j">-1</span></span><span class="lv-br">]</span><span class="lv-res">→ 230.0</span></span></div>
           </div>
-          <p class="lv-legend-line"><span class="lv-key">0</span> Index von vorne &nbsp; <span class="lv-key back">-1</span> Index von hinten &nbsp; <span class="sv-legend new">gelesen</span> <span class="sv-legend added">angehängt</span></p>
+          <p class="lv-legend-line"><span class="lv-key">0</span> oben: Index von vorne &nbsp; <span class="lv-key back">-1</span> unten: Index von hinten &nbsp; <span class="sv-legend new">gelesen</span> <span class="sv-legend added">angehängt</span></p>
         </section>
         <section id="dictionaries">
           <h2>Dictionaries</h2>
@@ -232,6 +281,38 @@ kunde[&quot;bestellungen&quot;] = 10  # neues Paar hinzufügen
             <li class="fragment">Ein Dictionary speichert <strong>Schlüssel-Wert-Paare</strong></li>
             <li class="fragment">Ein Dictionary entspricht einer <strong>Tabellenzeile</strong>,<br>eine Liste von Dictionaries einer <strong>Tabelle</strong></li>
           </ul>
+        </section>
+        <section data-state="no-header" id="dictionaries-schluessel">
+          <h2>Zugriff über den Schlüssel</h2>
+          <div class="dd-code">
+            <div class="dd-line fragment dd-step" data-fragment-index="1"><code>kunde = {&quot;name&quot;: &quot;Ernst Handel&quot;, &quot;stadt&quot;: &quot;Graz&quot;}</code></div>
+            <div class="dd-line fragment dd-step" data-fragment-index="2"><code>kunde[&quot;stadt&quot;]</code><span class="dd-res fragment" data-fragment-index="2">→ &quot;Graz&quot;</span></div>
+            <div class="dd-line fragment dd-step" data-fragment-index="3"><code>kunde[&quot;bestellungen&quot;] = 10</code></div>
+          </div>
+          <div class="dict-diagram fragment" data-fragment-index="1">
+            <div class="dd-keywrap">
+              <div class="dd-col dd-keys">
+                <div class="dd-head">Schlüssel</div>
+                <div class="dd-cell">&quot;name&quot;</div>
+                <div class="dd-cell fragment dd-hl" data-fragment-index="2">&quot;stadt&quot;</div>
+                <div class="dd-cell fragment dd-new" data-fragment-index="3">&quot;bestellungen&quot;</div>
+              </div>
+              <div class="dd-name">kunde</div>
+            </div>
+            <div class="dd-col dd-arrows">
+              <div class="dd-head"></div>
+              <div class="dd-arrow"></div>
+              <div class="dd-arrow fragment dd-hl" data-fragment-index="2"></div>
+              <div class="dd-arrow fragment dd-new" data-fragment-index="3"></div>
+            </div>
+            <div class="dd-col dd-values">
+              <div class="dd-head">Werte</div>
+              <div class="dd-cell">&quot;Ernst Handel&quot;</div>
+              <div class="dd-cell fragment dd-hl" data-fragment-index="2">&quot;Graz&quot;</div>
+              <div class="dd-cell fragment dd-new" data-fragment-index="3">10</div>
+            </div>
+          </div>
+          <p class="lv-legend-line"><span class="sv-legend new">gelesen</span> <span class="sv-legend added">hinzugefügt</span></p>
         </section>
         <section id="nb-3">
           <h2>Notebook</h2>
@@ -257,6 +338,11 @@ else:
             <li class="fragment"><strong>Doppelpunkt</strong> und <strong>Einrückung</strong> (4 Leerzeichen) gehören zur Syntax</li>
           </ul>
         </section>
+        <section data-state="no-header" id="verzweigungen-ablauf">
+          <h2>Verzweigung Schritt für Schritt</h2>
+          <svg class="flow-svg" viewBox="0 0 1095 385" role="img" aria-label="Ablauf von if, elif und else für bestellwert = 180: die erste Bedingung ist falsch, die zweite wahr, daher rabatt = 0.05"><rect x="10" y="69" width="200" height="52" rx="10" fill="#f5f5f7" stroke="#a89bc9" stroke-width="2"/><text x="110" y="101" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="400" fill="#3b2a70" text-anchor="middle">bestellwert = <tspan fill="#2e7d32">180</tspan></text><line x1="210" y1="95" x2="263" y2="95" stroke="#8f889e" stroke-width="3"/><path d="M275 95 L261 88 L261 102 Z" fill="#8f889e"/><path d="M275 95 L405 37 L535 95 L405 153 Z" fill="#ffffff" stroke="#a89bc9" stroke-width="2"/><text x="405" y="85" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17" font-weight="700" fill="#c2185b" text-anchor="middle">if</text><text x="405" y="111" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="400" fill="#3b2a70" text-anchor="middle">bestellwert &gt;= <tspan fill="#2e7d32">200</tspan></text><path d="M605 95 L735 37 L865 95 L735 153 Z" fill="#ffffff" stroke="#a89bc9" stroke-width="2"/><text x="735" y="85" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17" font-weight="700" fill="#c2185b" text-anchor="middle">elif</text><text x="735" y="111" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="400" fill="#3b2a70" text-anchor="middle">bestellwert &gt;= <tspan fill="#2e7d32">100</tspan></text><line x1="535" y1="95" x2="593" y2="95" stroke="#8f889e" stroke-width="3"/><path d="M605 95 L591 88 L591 102 Z" fill="#8f889e"/><text x="570.0" y="85" font-family="'Noto Sans', Arial, sans-serif" font-size="14" font-weight="400" fill="#8f889e" text-anchor="middle">Nein</text><line x1="865" y1="95" x2="913" y2="95" stroke="#8f889e" stroke-width="3"/><path d="M925 95 L911 88 L911 102 Z" fill="#8f889e"/><text x="895.0" y="85" font-family="'Noto Sans', Arial, sans-serif" font-size="14" font-weight="400" fill="#8f889e" text-anchor="middle">Nein</text><rect x="925" y="61" width="160" height="68" rx="10" fill="#ffffff" stroke="#a89bc9" stroke-width="2"/><text x="1005" y="87" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="700" fill="#c2185b" text-anchor="middle">else</text><text x="1005" y="113" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="400" fill="#3b2a70" text-anchor="middle">rabatt = <tspan fill="#2e7d32">0</tspan></text><line x1="405" y1="153" x2="405" y2="193" stroke="#8f889e" stroke-width="3"/><path d="M405 205 L398 191 L412 191 Z" fill="#8f889e"/><text x="417" y="183" font-family="'Noto Sans', Arial, sans-serif" font-size="14" font-weight="400" fill="#8f889e" text-anchor="start">Ja</text><rect x="310" y="205" width="190" height="50" rx="10" fill="#ffffff" stroke="#a89bc9" stroke-width="2"/><text x="405" y="236" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="400" fill="#3b2a70" text-anchor="middle">rabatt = <tspan fill="#2e7d32">0.10</tspan></text><line x1="735" y1="153" x2="735" y2="193" stroke="#8f889e" stroke-width="3"/><path d="M735 205 L728 191 L742 191 Z" fill="#8f889e"/><text x="747" y="183" font-family="'Noto Sans', Arial, sans-serif" font-size="14" font-weight="400" fill="#8f889e" text-anchor="start">Ja</text><rect x="640" y="205" width="190" height="50" rx="10" fill="#ffffff" stroke="#a89bc9" stroke-width="2"/><text x="735" y="236" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="400" fill="#3b2a70" text-anchor="middle">rabatt = <tspan fill="#2e7d32">0.05</tspan></text><path d="M405 255 V300 H1005 V129" fill="none" stroke="#8f889e" stroke-width="3"/><line x1="735" y1="255" x2="735" y2="300" stroke="#8f889e" stroke-width="3"/><line x1="735" y1="300" x2="735" y2="318" stroke="#8f889e" stroke-width="3"/><path d="M735 330 L728 316 L742 316 Z" fill="#8f889e"/><rect x="625" y="330" width="220" height="46" rx="10" fill="#f5f5f7" stroke="#a89bc9" stroke-width="2"/><text x="735" y="359" font-family="'Noto Sans', Arial, sans-serif" font-size="15" font-weight="700" fill="#8f889e" text-anchor="middle">weiter im Code</text><g class="fragment" data-fragment-index="1"><path d="M275 95 L405 37 L535 95 L405 153 Z" fill="#e6dff5" stroke="#503795" stroke-width="4"/><text x="405" y="85" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17" font-weight="700" fill="#c2185b" text-anchor="middle">if</text><text x="405" y="111" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="400" fill="#3b2a70" text-anchor="middle">bestellwert &gt;= <tspan fill="#2e7d32">200</tspan></text><text x="405" y="22" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="700" fill="#503795" text-anchor="middle">180 &gt;= 200 → <tspan fill="#2e7d32" font-weight="700">False</tspan></text><line x1="535" y1="95" x2="593" y2="95" stroke="#503795" stroke-width="5"/><path d="M605 95 L591 88 L591 102 Z" fill="#503795"/></g><g class="fragment" data-fragment-index="2"><path d="M605 95 L735 37 L865 95 L735 153 Z" fill="#e6dff5" stroke="#503795" stroke-width="4"/><text x="735" y="85" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17" font-weight="700" fill="#c2185b" text-anchor="middle">elif</text><text x="735" y="111" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="400" fill="#3b2a70" text-anchor="middle">bestellwert &gt;= <tspan fill="#2e7d32">100</tspan></text><text x="735" y="22" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="700" fill="#503795" text-anchor="middle">180 &gt;= 100 → <tspan fill="#2e7d32" font-weight="700">True</tspan></text><line x1="735" y1="153" x2="735" y2="193" stroke="#503795" stroke-width="5"/><path d="M735 205 L728 191 L742 191 Z" fill="#503795"/></g><g class="fragment" data-fragment-index="3"><rect x="640" y="205" width="190" height="50" rx="10" fill="#503795" stroke="#503795" stroke-width="2"/><text x="735" y="236" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">rabatt = 0.05</text><line x1="735" y1="255" x2="735" y2="300" stroke="#503795" stroke-width="5"/><line x1="735" y1="300" x2="735" y2="318" stroke="#503795" stroke-width="5"/><path d="M735 330 L728 316 L742 316 Z" fill="#503795"/><rect x="625" y="330" width="220" height="46" rx="10" fill="#ffffff" stroke="#503795" stroke-width="3"/><text x="735" y="359" font-family="'Noto Sans', Arial, sans-serif" font-size="15" font-weight="700" fill="#503795" text-anchor="middle">weiter im Code</text></g></svg>
+          <p class="flow-note fragment" data-fragment-index="3">Die erste zutreffende Bedingung gewinnt, die anderen Zweige werden übersprungen</p>
+        </section>
         <section id="nb-4">
           <h2>Notebook</h2>
           <p class="subtitle">Abschnitt 4: Verzweigungen</p>
@@ -278,6 +364,22 @@ for wert in bestellwerte:
             <li class="fragment">Der eingerückte Block läuft <strong>für jedes Element</strong> einmal</li>
             <li class="fragment"><code>wert</code> enthält dabei nacheinander jedes Element der Liste</li>
           </ul>
+        </section>
+        <section data-state="no-header" id="schleifen-ablauf">
+          <h2>Schleife Schritt für Schritt</h2>
+          <div class="dd-code">
+            <div class="dd-line"><code>bestellwerte = [<span class="hljs-number">120.5</span>, <span class="hljs-number">89.9</span>, <span class="hljs-number">230.0</span>, <span class="hljs-number">45.0</span>]</code></div>
+            <div class="dd-line"><code><span class="hljs-keyword">for</span> wert <span class="hljs-keyword">in</span> bestellwerte:</code></div>
+            <div class="dd-line"><code>    print(<span class="hljs-string">&quot;Bestellung über&quot;</span>, wert)</code></div>
+          </div>
+          <div class="loop-viz">
+            <div class="lp-row lp-head"><span class="lp-n"></span><span class="lp-list">bestellwerte</span><span class="lp-var">wert</span><span class="lp-out">Ausgabe</span></div>
+            <div class="lp-row fragment"><span class="lp-n">1. Durchlauf</span><span class="lv-list lp-list"><span class="lv-br">[</span><span class="lv-box hl">120.5</span><span class="lv-box">89.9</span><span class="lv-box">230.0</span><span class="lv-box">45.0</span><span class="lv-br">]</span></span><span class="lp-var"><span class="sv-chip new">120.5</span></span><code class="lp-out">Bestellung über 120.5</code></div>
+            <div class="lp-row fragment"><span class="lp-n">2. Durchlauf</span><span class="lv-list lp-list"><span class="lv-br">[</span><span class="lv-box">120.5</span><span class="lv-box hl">89.9</span><span class="lv-box">230.0</span><span class="lv-box">45.0</span><span class="lv-br">]</span></span><span class="lp-var"><span class="sv-chip new">89.9</span></span><code class="lp-out">Bestellung über 89.9</code></div>
+            <div class="lp-row fragment"><span class="lp-n">3. Durchlauf</span><span class="lv-list lp-list"><span class="lv-br">[</span><span class="lv-box">120.5</span><span class="lv-box">89.9</span><span class="lv-box hl">230.0</span><span class="lv-box">45.0</span><span class="lv-br">]</span></span><span class="lp-var"><span class="sv-chip new">230.0</span></span><code class="lp-out">Bestellung über 230.0</code></div>
+            <div class="lp-row fragment"><span class="lp-n">4. Durchlauf</span><span class="lv-list lp-list"><span class="lv-br">[</span><span class="lv-box">120.5</span><span class="lv-box">89.9</span><span class="lv-box">230.0</span><span class="lv-box hl">45.0</span><span class="lv-br">]</span></span><span class="lp-var"><span class="sv-chip new">45.0</span></span><code class="lp-out">Bestellung über 45.0</code></div>
+            <div class="lp-row lp-end fragment"><span class="lp-n"></span><span class="lp-done">Liste zu Ende: weiter nach der Schleife</span></div>
+          </div>
         </section>
         <section id="schleifen-muster">
           <h2>Zwei Grundmuster</h2>
@@ -329,16 +431,117 @@ brutto(100)   # 120.0
         <section id="funktionen-testen">
           <h2>Funktionen testen</h2>
           <pre><code class="python" data-trim data-noescape>
-check_result(35, 4.90, versandkosten(35))
+check_result(100, 120.0, brutto(100))
 </code></pre>
-          <pre class="nb-output fragment">Input: 35
-Expected result: 4.9
-Actual result: 4.9
+          <pre class="nb-output fragment">Input: 100
+Expected result: 120.0
+Actual result: 120.0
 ✅ OK! (actual result == expected result)</pre>
           <ul>
             <li class="fragment">Eingabe, erwartetes und tatsächliches Ergebnis vergleichen</li>
-            <li class="fragment">Mehrere Testfälle, auch Grenzfälle: genau 50, leere Liste</li>
+            <li class="fragment">Mehrere Testfälle, auch Grenzfälle wie 0 oder eine leere Liste</li>
           </ul>
+        </section>
+        <section data-state="no-header" id="alles-zusammen">
+          <h2>Alles zusammen</h2>
+          <div class="az-layout">
+            <div class="az-code">
+              <div class="az-marks r-stack"><div class="fragment fade-out az-first" data-fragment-index="1"><div class="az-mark" style="top: 0.0em; height: 11.2em"></div></div><div class="fragment current-visible" data-fragment-index="1"><div class="az-mark" style="top: 12.8em; height: 1.6em"></div></div><div class="fragment current-visible" data-fragment-index="2"><div class="az-mark" style="top: 14.4em; height: 1.6em"></div></div><div class="fragment current-visible" data-fragment-index="3"><div class="az-mark" style="top: 16.0em; height: 1.6em"></div></div><div class="fragment current-visible" data-fragment-index="4"><div class="az-mark" style="top: 0.0em; height: 1.6em"></div></div><div class="fragment current-visible" data-fragment-index="5"><div class="az-mark" style="top: 1.6em; height: 1.6em"></div></div><div class="fragment current-visible" data-fragment-index="6"><div class="az-mark" style="top: 4.8em; height: 1.6em"></div></div><div class="fragment current-visible" data-fragment-index="7"><div class="az-mark" style="top: 6.4em; height: 1.6em"></div></div><div class="fragment current-visible" data-fragment-index="8"><div class="az-mark" style="top: 16.0em; height: 1.6em"></div></div><div class="fragment current-visible" data-fragment-index="9"><div class="az-mark" style="top: 17.6em; height: 1.6em"></div></div><div class="fragment current-visible" data-fragment-index="10"><div class="az-mark" style="top: 14.4em; height: 4.8em"></div></div><div class="fragment current-visible" data-fragment-index="11"><div class="az-mark" style="top: 14.4em; height: 4.8em"></div></div></div>
+              <div class="az-lines"><div class="az-line"><span class="hljs-keyword">def</span> rabatt(bestellwert):</div><div class="az-line">    <span class="hljs-keyword">if</span> bestellwert &gt;= <span class="hljs-number">200</span>:</div><div class="az-line">        <span class="hljs-keyword">return</span> <span class="hljs-number">0.10</span></div><div class="az-line">    <span class="hljs-keyword">elif</span> bestellwert &gt;= <span class="hljs-number">100</span>:</div><div class="az-line">        <span class="hljs-keyword">return</span> <span class="hljs-number">0.05</span></div><div class="az-line">    <span class="hljs-keyword">else</span>:</div><div class="az-line">        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span></div><div class="az-line">&nbsp;</div><div class="az-line">bestellwerte = [<span class="hljs-number">120.5</span>, <span class="hljs-number">89.9</span>, <span class="hljs-number">230.0</span>]</div><div class="az-line"><span class="hljs-keyword">for</span> wert <span class="hljs-keyword">in</span> bestellwerte:</div><div class="az-line">    endpreis = wert * (<span class="hljs-number">1</span> - rabatt(wert))</div><div class="az-line">    print(wert, <span class="hljs-string">&quot;nach Rabatt:&quot;</span>, endpreis)</div></div>
+            </div>
+            <div class="az-state r-stack">
+              <div class="fragment fade-out az-first" data-fragment-index="1">
+                <div class="az-box"><div class="az-title">Variablen</div><div class="az-var"><code>bestellwerte</code><span class="az-val empty"></span></div><div class="az-var"><code>wert</code><span class="az-val empty"></span></div><div class="az-var"><code>endpreis</code><span class="az-val empty"></span></div></div>
+                <div class="az-box az-func"><div class="az-title">In der Funktion <code>rabatt</code></div><div class="az-off">nicht aktiv</div></div>
+                <div class="az-box"><div class="az-title">Ausgabe</div><div class="az-off">noch nichts</div></div>
+                <div class="az-note"><code>def</code> legt die Funktion an, ausgeführt wird sie erst beim Aufruf</div>
+              </div>
+              <div class="fragment current-visible" data-fragment-index="1">
+                <div class="az-box"><div class="az-title">Variablen</div><div class="az-var"><code>bestellwerte</code><span class="az-val new">[120.5, 89.9, 230.0]</span></div><div class="az-var"><code>wert</code><span class="az-val empty"></span></div><div class="az-var"><code>endpreis</code><span class="az-val empty"></span></div></div>
+                <div class="az-box az-func"><div class="az-title">In der Funktion <code>rabatt</code></div><div class="az-off">nicht aktiv</div></div>
+                <div class="az-box"><div class="az-title">Ausgabe</div><div class="az-off">noch nichts</div></div>
+                <div class="az-note">Die Liste wird angelegt</div>
+              </div>
+              <div class="fragment current-visible" data-fragment-index="2">
+                <div class="az-box"><div class="az-title">Variablen</div><div class="az-var"><code>bestellwerte</code><span class="az-val kept">[120.5, 89.9, 230.0]</span></div><div class="az-var"><code>wert</code><span class="az-val new">120.5</span></div><div class="az-var"><code>endpreis</code><span class="az-val empty"></span></div></div>
+                <div class="az-box az-func"><div class="az-title">In der Funktion <code>rabatt</code></div><div class="az-off">nicht aktiv</div></div>
+                <div class="az-box"><div class="az-title">Ausgabe</div><div class="az-off">noch nichts</div></div>
+                <div class="az-note">1. Durchlauf: <code>wert</code> ist das erste Element</div>
+              </div>
+              <div class="fragment current-visible" data-fragment-index="3">
+                <div class="az-box"><div class="az-title">Variablen</div><div class="az-var"><code>bestellwerte</code><span class="az-val kept">[120.5, 89.9, 230.0]</span></div><div class="az-var"><code>wert</code><span class="az-val kept">120.5</span></div><div class="az-var"><code>endpreis</code><span class="az-val empty"></span></div></div>
+                <div class="az-box az-func"><div class="az-title">In der Funktion <code>rabatt</code></div><div class="az-off">nicht aktiv</div></div>
+                <div class="az-box"><div class="az-title">Ausgabe</div><div class="az-off">noch nichts</div></div>
+                <div class="az-note">Aufruf <code>rabatt(wert)</code>: Sprung in die Funktion</div>
+              </div>
+              <div class="fragment current-visible" data-fragment-index="4">
+                <div class="az-box"><div class="az-title">Variablen</div><div class="az-var"><code>bestellwerte</code><span class="az-val kept">[120.5, 89.9, 230.0]</span></div><div class="az-var"><code>wert</code><span class="az-val kept">120.5</span></div><div class="az-var"><code>endpreis</code><span class="az-val empty"></span></div></div>
+                <div class="az-box az-func active"><div class="az-title">In der Funktion <code>rabatt</code></div><div class="az-var"><code>bestellwert</code><span class="az-val new">120.5</span></div></div>
+                <div class="az-box"><div class="az-title">Ausgabe</div><div class="az-off">noch nichts</div></div>
+                <div class="az-note">Der Parameter <code>bestellwert</code> erhält den Wert 120.5</div>
+              </div>
+              <div class="fragment current-visible" data-fragment-index="5">
+                <div class="az-box"><div class="az-title">Variablen</div><div class="az-var"><code>bestellwerte</code><span class="az-val kept">[120.5, 89.9, 230.0]</span></div><div class="az-var"><code>wert</code><span class="az-val kept">120.5</span></div><div class="az-var"><code>endpreis</code><span class="az-val empty"></span></div></div>
+                <div class="az-box az-func active"><div class="az-title">In der Funktion <code>rabatt</code></div><div class="az-var"><code>bestellwert</code><span class="az-val kept">120.5</span></div></div>
+                <div class="az-box"><div class="az-title">Ausgabe</div><div class="az-off">noch nichts</div></div>
+                <div class="az-note"><code>120.5 &gt;= 200</code> ist <code>False</code></div>
+              </div>
+              <div class="fragment current-visible" data-fragment-index="6">
+                <div class="az-box"><div class="az-title">Variablen</div><div class="az-var"><code>bestellwerte</code><span class="az-val kept">[120.5, 89.9, 230.0]</span></div><div class="az-var"><code>wert</code><span class="az-val kept">120.5</span></div><div class="az-var"><code>endpreis</code><span class="az-val empty"></span></div></div>
+                <div class="az-box az-func active"><div class="az-title">In der Funktion <code>rabatt</code></div><div class="az-var"><code>bestellwert</code><span class="az-val kept">120.5</span></div></div>
+                <div class="az-box"><div class="az-title">Ausgabe</div><div class="az-off">noch nichts</div></div>
+                <div class="az-note"><code>120.5 &gt;= 100</code> ist <code>True</code></div>
+              </div>
+              <div class="fragment current-visible" data-fragment-index="7">
+                <div class="az-box"><div class="az-title">Variablen</div><div class="az-var"><code>bestellwerte</code><span class="az-val kept">[120.5, 89.9, 230.0]</span></div><div class="az-var"><code>wert</code><span class="az-val kept">120.5</span></div><div class="az-var"><code>endpreis</code><span class="az-val empty"></span></div></div>
+                <div class="az-box az-func active"><div class="az-title">In der Funktion <code>rabatt</code></div><div class="az-var"><code>bestellwert</code><span class="az-val kept">120.5</span></div><div class="az-var"><span class="az-ret">Rückgabe</span><span class="az-val new">0.05</span></div></div>
+                <div class="az-box"><div class="az-title">Ausgabe</div><div class="az-off">noch nichts</div></div>
+                <div class="az-note"><code>return 0.05</code>: zurück zum Aufruf</div>
+              </div>
+              <div class="fragment current-visible" data-fragment-index="8">
+                <div class="az-box"><div class="az-title">Variablen</div><div class="az-var"><code>bestellwerte</code><span class="az-val kept">[120.5, 89.9, 230.0]</span></div><div class="az-var"><code>wert</code><span class="az-val kept">120.5</span></div><div class="az-var"><code>endpreis</code><span class="az-val new">114.475</span></div></div>
+                <div class="az-box az-func"><div class="az-title">In der Funktion <code>rabatt</code></div><div class="az-off">nicht aktiv</div></div>
+                <div class="az-box"><div class="az-title">Ausgabe</div><div class="az-off">noch nichts</div></div>
+                <div class="az-note"><code>endpreis = 120.5 * (1 - 0.05)</code></div>
+              </div>
+              <div class="fragment current-visible" data-fragment-index="9">
+                <div class="az-box"><div class="az-title">Variablen</div><div class="az-var"><code>bestellwerte</code><span class="az-val kept">[120.5, 89.9, 230.0]</span></div><div class="az-var"><code>wert</code><span class="az-val kept">120.5</span></div><div class="az-var"><code>endpreis</code><span class="az-val kept">114.475</span></div></div>
+                <div class="az-box az-func"><div class="az-title">In der Funktion <code>rabatt</code></div><div class="az-off">nicht aktiv</div></div>
+                <div class="az-box"><div class="az-title">Ausgabe</div><div class="az-out new">120.5 nach Rabatt: 114.475</div></div>
+                <div class="az-note"><code>print</code> gibt Werte und Text aus</div>
+              </div>
+              <div class="fragment current-visible" data-fragment-index="10">
+                <div class="az-box"><div class="az-title">Variablen</div><div class="az-var"><code>bestellwerte</code><span class="az-val kept">[120.5, 89.9, 230.0]</span></div><div class="az-var"><code>wert</code><span class="az-val new">89.9</span></div><div class="az-var"><code>endpreis</code><span class="az-val new">89.9</span></div></div>
+                <div class="az-box az-func"><div class="az-title">In der Funktion <code>rabatt</code></div><div class="az-off">nicht aktiv</div></div>
+                <div class="az-box"><div class="az-title">Ausgabe</div><div class="az-out">120.5 nach Rabatt: 114.475</div><div class="az-out new">89.9 nach Rabatt: 89.9</div></div>
+                <div class="az-note">2. Durchlauf: <code>rabatt(89.9)</code> liefert 0 (<code>else</code>)</div>
+              </div>
+              <div class="fragment current-visible" data-fragment-index="11">
+                <div class="az-box"><div class="az-title">Variablen</div><div class="az-var"><code>bestellwerte</code><span class="az-val kept">[120.5, 89.9, 230.0]</span></div><div class="az-var"><code>wert</code><span class="az-val new">230.0</span></div><div class="az-var"><code>endpreis</code><span class="az-val new">207.0</span></div></div>
+                <div class="az-box az-func"><div class="az-title">In der Funktion <code>rabatt</code></div><div class="az-off">nicht aktiv</div></div>
+                <div class="az-box"><div class="az-title">Ausgabe</div><div class="az-out">120.5 nach Rabatt: 114.475</div><div class="az-out">89.9 nach Rabatt: 89.9</div><div class="az-out new">230.0 nach Rabatt: 207.0</div></div>
+                <div class="az-note">3. Durchlauf: <code>rabatt(230.0)</code> liefert 0.10 (<code>if</code>)</div>
+              </div>
+              <div class="fragment" data-fragment-index="12">
+                <div class="az-box"><div class="az-title">Variablen</div><div class="az-var"><code>bestellwerte</code><span class="az-val kept">[120.5, 89.9, 230.0]</span></div><div class="az-var"><code>wert</code><span class="az-val kept">230.0</span></div><div class="az-var"><code>endpreis</code><span class="az-val kept">207.0</span></div></div>
+                <div class="az-box az-func"><div class="az-title">In der Funktion <code>rabatt</code></div><div class="az-off">nicht aktiv</div></div>
+                <div class="az-box"><div class="az-title">Ausgabe</div><div class="az-out">120.5 nach Rabatt: 114.475</div><div class="az-out">89.9 nach Rabatt: 89.9</div><div class="az-out">230.0 nach Rabatt: 207.0</div></div>
+                <div class="az-note">Liste zu Ende: Das Programm ist fertig</div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section data-state="no-header" id="pythontutor">
+          <h2>Schritt für Schritt mit Python Tutor</h2>
+          <div class="shot-layout">
+            <img class="shot" data-src="assets/3-3-pythontutor.png" alt="Python Tutor mit dem Beispiel Alles zusammen beim Schritt return 0.05: Code links, Variablen und Funktion rechts">
+            <ul>
+              <li><a href="https://pythontutor.com/" target="_blank" rel="noopener">pythontutor.com</a>: Code einfügen und Schritt für Schritt ausführen</li>
+              <li class="fragment">Zeigt Variablen, Funktionsaufrufe und Ausgabe wie die Folie davor</li>
+              <li class="fragment">Kostenlos im Browser, ohne Anmeldung</li>
+              <li class="fragment"><a href="https://pythontutor.com/visualize.html#code=def%20rabatt%28bestellwert%29%3A%0A%20%20%20%20if%20bestellwert%20%3E%3D%20200%3A%0A%20%20%20%20%20%20%20%20return%200.10%0A%20%20%20%20elif%20bestellwert%20%3E%3D%20100%3A%0A%20%20%20%20%20%20%20%20return%200.05%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20return%200%0A%0Abestellwerte%20%3D%20%5B120.5%2C%2089.9%2C%20230.0%5D%0Afor%20wert%20in%20bestellwerte%3A%0A%20%20%20%20endpreis%20%3D%20wert%20%2A%20%281%20-%20rabatt%28wert%29%29%0A%20%20%20%20print%28wert%2C%20%22nach%20Rabatt%3A%22%2C%20endpreis%29&amp;cumulative=false&amp;curInstr=0&amp;heapPrimitives=nevernest&amp;mode=display&amp;origin=opt-frontend.js&amp;py=311&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" target="_blank" rel="noopener">Beispiel „Alles zusammen“ öffnen</a></li>
+            </ul>
+          </div>
         </section>
         <section id="nb-6">
           <h2>Notebook</h2>
@@ -405,18 +608,14 @@ pd.read_sql_query(SQL, db)
       </section>
 
       <section data-abschnitt="Zusammenfassung">
-        <section id="bausteine">
+        <section data-state="no-header" id="bausteine">
           <h2>Die Bausteine im Überblick</h2>
-          <table class="compare">
-            <thead><tr><th>Baustein</th><th>Zweck</th></tr></thead>
-            <tbody>
-              <tr><td>Variable, Datentyp</td><td>einen Wert speichern</td></tr>
-              <tr><td>Liste, Dictionary</td><td>viele Werte sammeln</td></tr>
-              <tr><td><code class="hljs-keyword">if</code>, <code class="hljs-keyword">elif</code>, <code class="hljs-keyword">else</code></td><td>entscheiden</td></tr>
-              <tr><td><code class="hljs-keyword">for</code></td><td>wiederholen</td></tr>
-              <tr><td><code class="hljs-keyword">def</code>, <code class="hljs-keyword">return</code></td><td>zusammenfassen und wiederverwenden</td></tr>
-            </tbody>
-          </table>
+          <div class="bs-layout">
+            <div class="bs-code">
+              <div class="bs-br left fragment" data-fragment-index="5" style="top: 0.15em; height: 10.90em"><span class="bs-label"><strong><code class="hljs-keyword">def</code>, <code class="hljs-keyword">return</code></strong><br>zusammenfassen und wiederverwenden</span></div><div class="bs-br left fragment" data-fragment-index="4" style="top: 14.55em; height: 4.50em"><span class="bs-label"><strong><code class="hljs-keyword">for</code></strong><br>wiederholen</span></div><div class="bs-br right fragment" data-fragment-index="3" style="top: 1.75em; height: 9.30em"><span class="bs-label"><strong><code class="hljs-keyword">if</code>, <code class="hljs-keyword">elif</code>, <code class="hljs-keyword">else</code></strong><br>entscheiden</span></div><div class="bs-br right fragment" data-fragment-index="2" style="top: 12.95em; height: 1.30em"><span class="bs-label"><strong>Liste</strong><br>viele Werte sammeln</span></div><div class="bs-br right fragment" data-fragment-index="1" style="top: 16.15em; height: 1.30em"><span class="bs-label"><strong>Variable</strong><br>einen Wert speichern</span></div>
+              <div class="az-lines"><div class="az-line"><span class="hljs-keyword">def</span> rabatt(bestellwert):</div><div class="az-line">    <span class="hljs-keyword">if</span> bestellwert &gt;= <span class="hljs-number">200</span>:</div><div class="az-line">        <span class="hljs-keyword">return</span> <span class="hljs-number">0.10</span></div><div class="az-line">    <span class="hljs-keyword">elif</span> bestellwert &gt;= <span class="hljs-number">100</span>:</div><div class="az-line">        <span class="hljs-keyword">return</span> <span class="hljs-number">0.05</span></div><div class="az-line">    <span class="hljs-keyword">else</span>:</div><div class="az-line">        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span></div><div class="az-line">&nbsp;</div><div class="az-line">bestellwerte = [<span class="hljs-number">120.5</span>, <span class="hljs-number">89.9</span>, <span class="hljs-number">230.0</span>]</div><div class="az-line"><span class="hljs-keyword">for</span> wert <span class="hljs-keyword">in</span> bestellwerte:</div><div class="az-line">    endpreis = wert * (<span class="hljs-number">1</span> - rabatt(wert))</div><div class="az-line">    print(wert, <span class="hljs-string">&quot;nach Rabatt:&quot;</span>, endpreis)</div></div>
+            </div>
+          </div>
         </section>
       </section>
 
@@ -429,7 +628,7 @@ pd.read_sql_query(SQL, db)
           <ul>
             <li>SQL-Abfragen und Python-Funktionen in einem Colab-Notebook</li>
             <li>Testfälle wie im Übungsnotebook</li>
-            <li>Angabe und Abgabe über Moodle</li>
+            <li>Angabe und Abgabe über Moodle, Abgabe bis So. 13.12.2026</li>
           </ul>
         </section>
         <section id="abschluss-naechste-schritte">

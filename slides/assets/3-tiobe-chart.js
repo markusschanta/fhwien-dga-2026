@@ -12,27 +12,40 @@
     });
   });
   var letzte = ROWS[ROWS.length - 1][0];
-  var purple = '#503795', grey = '#b8b2c4', ink = '#4d4d4d';
+  var purple = '#503795', grey = '#b8b2c4', greyHover = '#8f889e', ink = '#4d4d4d';
+  var x = { field: 'datum', type: 'temporal', title: null,
+            axis: { format: '%Y', tickCount: 6, labelFontSize: 15, labelColor: ink, grid: false } };
+  var y = { field: 'anteil', type: 'quantitative', title: 'Anteil in %',
+            axis: { labelFontSize: 15, titleFontSize: 15, titleColor: ink, labelColor: ink, gridColor: '#eeeaf4', tickCount: 6 } };
   var spec = {
     $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
     data: { values: values },
     width: 700, height: 330,
-    encoding: {
-      x: { field: 'datum', type: 'temporal', title: null,
-           axis: { format: '%Y', tickCount: 6, labelFontSize: 15, labelColor: ink, grid: false } },
-      y: { field: 'anteil', type: 'quantitative', title: 'Anteil in %',
-           axis: { labelFontSize: 15, titleFontSize: 15, titleColor: ink, labelColor: ink, gridColor: '#eeeaf4', tickCount: 6 } },
-      color: { field: 'sprache', type: 'nominal', legend: null,
-               scale: { domain: LANGS, range: [purple, grey, grey, grey, grey, grey] } }
-    },
+    encoding: { x: x, y: y },
     layer: [
-      { mark: { type: 'line', interpolate: 'monotone' },
-        encoding: { strokeWidth: { condition: { test: "datum.sprache == 'Python'", value: 4 }, value: 1.2 } } },
+      // Vergleichssprachen (grau); bei Mouse-over fett und mit Beschriftung am Ende
+      { transform: [{ filter: "datum.sprache != 'Python'" }],
+        encoding: { detail: { field: 'sprache' } },
+        layer: [
+          // unsichtbare breite Linie, damit die dünnen Linien leicht zu treffen sind
+          { params: [{ name: 'hover', select: { type: 'point', fields: ['sprache'], on: 'mouseover', clear: 'mouseout' } }],
+            mark: { type: 'line', interpolate: 'monotone', strokeWidth: 12, stroke: 'transparent', cursor: 'pointer' } },
+          { mark: { type: 'line', interpolate: 'monotone' },
+            encoding: { strokeWidth: { condition: { param: 'hover', empty: false, value: 3 }, value: 1.2 },
+                        color: { condition: { param: 'hover', empty: false, value: greyHover }, value: grey } } },
+          { transform: [{ filter: "datum.tag == '" + letzte + "'" }],
+            mark: { type: 'text', align: 'left', dx: 8, fontSize: 15, fontWeight: 700 },
+            encoding: { text: { field: 'sprache' }, color: { value: greyHover },
+                        opacity: { condition: { param: 'hover', empty: false, value: 1 }, value: 0 } } }
+        ] },
+      // Python zuletzt, damit die Linie vor den grauen liegt
+      { transform: [{ filter: "datum.sprache == 'Python'" }],
+        mark: { type: 'line', interpolate: 'monotone', strokeWidth: 4, color: purple } },
       { transform: [{ filter: "datum.tag == '" + letzte + "' && datum.sprache == 'Python'" }],
         mark: { type: 'text', align: 'left', dx: 8, fontSize: 16, fontWeight: 700, color: purple },
-        encoding: { text: { field: 'sprache' }, color: { value: purple } } }
+        encoding: { text: { field: 'sprache' } } }
     ],
-    padding: { left: 5, right: 70, top: 5, bottom: 5 },
+    padding: { left: 5, right: 95, top: 5, bottom: 5 },
     config: { font: 'Noto Sans', view: { stroke: null }, background: null }
   };
   vegaEmbed('#tiobe-chart', spec, { renderer: 'svg', actions: false });
