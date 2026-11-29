@@ -2,6 +2,7 @@
 
 <head>
   <meta charset="utf-8">
+  <title>4. Daten mit pandas</title>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css" integrity="sha512-0AUO8B5ll9y1ERV/55xq3HeccBGnvAJQsVGitNac/iQCLyDTGLUBMPqlupIWp/rJg0hV3WWHusXchEIdqFAv1Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/theme/white.min.css" integrity="sha512-NJYOiL4HPnu7QvvGcvHAnVVz2X6qWcTDAH4x3fmUOW/SGUbK46IbzHhQ1KoKDfK2trs5RwUu03Ax9sxjqz1iQw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -14,12 +15,12 @@
 </head>
 
 <body>
-  <div class="reveal">
+  <div class="reveal python-deck pandas-deck">
     <div class="slides">
-      <section data-state="no-header" data-markdown>
+      <section data-state="no-header" id="titel" data-markdown>
         <textarea data-template>
           ##### Datengewinnung &amp; -aufbereitung
-          # 4. Datenanalyse mit Pandas
+          # 4. Daten mit pandas
 
           <p style="text-align: right; padding-top: 3em;">Markus Schanta</p>
           <p style="text-align: right">
@@ -28,182 +29,502 @@
 
         </textarea>
       </section>
+      <section data-abschnitt="Organisation">
+        <section data-state="no-header" id="kalender"
+          data-markdown="assets/1-calendar.md"
+          data-separator="^\n\n\n"
+          data-separator-vertical="^\n\n"
+          data-separator-notes="^Note:"
+          data-charset="utf-8">
+        </section>
+        <section id="ablauf">
+          <h2>Ablauf</h2>
+          <ol class="ablauf-steps ablauf-9"><li><span class="ab-nr">1</span>DataFrame<span class="ab-min">10</span></li><li><span class="ab-nr">2</span>Laden und erster Blick<span class="ab-min">10</span></li><li><span class="ab-nr">3</span>Auswählen und filtern<span class="ab-min">15</span></li><li><span class="ab-nr">4</span>Sortieren, neue Spalten<span class="ab-min">15</span></li><li><span class="ab-nr">5</span>Gruppieren<span class="ab-min">20</span></li><li><span class="ab-nr">6</span>Tabellen verbinden<span class="ab-min">15</span></li><li><span class="ab-nr">7</span>Daten aufbereiten<span class="ab-min">25</span></li><li><span class="ab-nr">8</span>Fehler und Export<span class="ab-min">5</span></li><li><span class="ab-nr">9</span>Praxisfall (optional)<span class="ab-min">10</span></li></ol>
+          <p class="ablauf-note">Je Abschnitt: kurze Erklärung, dann Aufgaben im Notebook (Minuten = Aufgabenzeit)</p>
+        </section>
+      </section>
 
-      <section>
-        <section>
-          <h2>pandas: ein Überblick</h2>
-          <div style="display: flex; width: 100%; gap: 20px;">
-            <div style="flex: 1; display: flex; align-items: center; justify-content: center;">
-              <img data-src="assets/4-1-pandas.png" style="max-width: 100%; margin: 0;">
-            </div>
-            <div style="flex: 2; display: flex; align-items: center; justify-content: flex-start;">
-              <ul>
-                <li style="margin-bottom: 1em;">Programmbibliothek für Python zur Verarbeitung, Analyse und Darstellung von Daten</li>
-                <li style="margin-bottom: 1em;">2008 erstmals von Wes McKinney veröffentlicht</li>
-                <li style="margin-bottom: 1em;">Seit ca. 2012-2015 der de-facto Standard für Datenanalyse in Python</li>
-              </ul>
-            </div>
+      <section data-abschnitt="Einstieg">
+        <section id="was-ist-pandas">
+          <h2>Was ist pandas?</h2>
+          <div class="logo-layout">
+          <ul>
+            <li class="fragment">Eine <strong>Bibliothek</strong> für Python:<br>fertiger Code, den andere geschrieben haben</li>
+            <li class="fragment">Spezialisiert auf Tabellen, die <strong>DataFrames</strong></li>
+            <li class="fragment">2008 von Wes McKinney für Finanzanalysen entwickelt</li>
+            <li class="fragment">Open Source und kostenlos, in Colab vorinstalliert</li>
+            <li class="fragment">Standardwerkzeug für Datenanalyse in Python</li>
+          </ul>
+            <img class="pandas-logo" data-src="assets/4-1-pandas-logo.svg" alt="pandas-Logo">
           </div>
         </section>
-      </section>
-
-      <section>
-        <section data-markdown>
-          <textarea data-template>
-            ## <code class="hljs-keyword">pandas</code> Import
-            * <code>pandas</code> kann in Python wie folgt importiert werden:
-              ```python
-              import pandas as pd
-              ```
-              <!-- .element: class="fragment" --> 
-          </textarea>
+        <section id="warum-pandas">
+          <h2>Warum pandas?</h2>
+          <ul>
+            <li class="fragment">Tabellen in Python: laden, prüfen, bereinigen, auswerten</li>
+            <li class="fragment">Datenbank, CSV und Excel in einem Werkzeug</li>
+            <li class="fragment">Wie SQL, aber auch für Dateien und zum Aufbereiten</li>
+            <li class="fragment">Wie Excel, aber nachvollziehbar und wiederholbar</li>
+            <li class="fragment">Grundlage für die Diagramme mit Altair (Teil 5)</li>
+          </ul>
+        </section>
+        <section id="sql-pandas">
+          <h2>Von SQL zu pandas</h2>
+          <table class="compare sql-pandas">
+            <thead><tr><th>SQL</th><th>pandas</th></tr></thead>
+            <tbody><tr><td><code>SELECT CustomerName, Country</code></td><td><code>customers[[&quot;CustomerName&quot;, &quot;Country&quot;]]</code></td></tr><tr><td><code>WHERE Country = &#x27;Austria&#x27;</code></td><td><code>customers[customers[&quot;Country&quot;] == &quot;Austria&quot;]</code></td></tr><tr><td><code>ORDER BY Price DESC</code></td><td><code>produkte.sort_values(&quot;Price&quot;, ascending=False)</code></td></tr><tr><td><code>LIMIT 5</code></td><td><code>produkte.head(5)</code></td></tr><tr><td><code>GROUP BY Country + COUNT(*)</code></td><td><code>customers.groupby(&quot;Country&quot;).size()</code></td></tr><tr><td><code>JOIN … ON …</code></td><td><code>produkte.merge(kategorien, on=&quot;CategoryID&quot;)</code></td></tr><tr><td><code>LEFT JOIN</code></td><td><code>customers.merge(…, how=&quot;left&quot;)</code></td></tr></tbody>
+          </table>
+        </section>
+        <section id="notebook-oeffnen">
+          <h2>Notebook öffnen</h2>
+          <ol>
+            <li>Kursseite, Teil 4: <strong>Notebook (Colab)</strong></li>
+            <li>Datei, <strong>Kopie in Drive speichern</strong></li>
+            <li>Zellen <strong>von oben nach unten</strong> ausführen</li>
+            <li>Nach einer Pause oder einem Neustart:<br>im Abschnitt zuerst <strong>▶ Stand herstellen</strong></li>
+            <li>Lösungen: eingeklappte Zellen <strong>💡 Lösung</strong></li>
+          </ol>
         </section>
       </section>
 
-      <section>
-        <section data-markdown>
-          <textarea data-template>
-            ## <code class="hljs-keyword">pandas</code> DataFrames
-            * Daten werden in <code class="hljs-keyword">pandas</code> hauptsächlich in sogenannten <code class="hljs-keyword">DataFrame</code>s gespeichert.
+      <section data-abschnitt="DataFrame">
+        <section id="importieren">
+          <h2>pandas importieren</h2>
+          <pre><code class="python" data-trim data-noescape>
+# Bibliothek laden, Kurzname pd
+import pandas as pd
 
-            <img data-src="assets/4-2-1-dataframe.svg" style="max-width: 70%; margin: 0;">
-          </textarea>
+# Funktion aus pandas: CSV-Datei laden
+kampagnen = pd.read_csv(&quot;kampagnen.csv&quot;)
+</code></pre>
+          <ul>
+            <li class="fragment"><code class="hljs-keyword">import</code> lädt die Bibliothek, einmal pro Sitzung</li>
+            <li class="fragment"><code class="hljs-keyword">as</code> <code>pd</code>: Kurzname, so steht es in jeder Dokumentation</li>
+            <li class="fragment"><code>pd.</code> vor einer Funktion: Sie stammt aus pandas</li>
+            <li class="fragment">Ohne Import: <code>NameError</code>, <code>pd</code> ist unbekannt</li>
+          </ul>
         </section>
-        <section data-markdown>
-          <textarea data-template>
-            ## <code class="hljs-keyword">pandas</code> Series
-            * Die Zeilen und Spalten eines <code class="hljs-keyword">DataFrame</code>s bestehen aus sogenannten <code class="hljs-keyword">Series</code>.
+        <section id="dataframe">
+          <h2>Vom Dictionary zum DataFrame</h2>
+          <pre><code class="python" data-trim data-noescape>
+import pandas as pd
 
-            <img data-src="assets/4-2-2-series.svg" style="max-width: 70%; margin: 0;">
-          </textarea>
+# Liste von Dictionaries aus Teil 3: eines pro Kunde
+kunden = [
+    {&quot;name&quot;: &quot;Ernst Handel&quot;, &quot;stadt&quot;: &quot;Graz&quot;},
+    {&quot;name&quot;: &quot;Piccolo und mehr&quot;, &quot;stadt&quot;: &quot;Salzburg&quot;},
+    {&quot;name&quot;: &quot;Alfreds Futterkiste&quot;, &quot;stadt&quot;: &quot;Berlin&quot;},
+]
+
+# DataFrame daraus: die Schlüssel werden Spaltennamen
+df = pd.DataFrame(kunden)
+</code></pre>
         </section>
-        <section data-markdown>
-          <textarea data-template>
-            ## <code class="hljs-keyword">pandas</code> DataFrames
-            * Ein einfaches Beispiel zur Erstellung eines <code class="hljs-keyword">DataFrame</code>s:
-              ```python
-              import pandas as pd
-
-              data = {
-                  'Name': ['Alice', 'Bob', 'Charlie'],
-                  'Alter': [25, 30, 35],
-                  'Stadt': ['Wien', 'Graz', 'Linz']
-              }
-
-              df = pd.DataFrame(data)
-
-              print(df)
-              ```
-              <!-- .element: class="fragment" -->
-          </textarea>
+        <section data-state="no-header" id="dataframe-aufbau">
+          <h2>Aufbau eines DataFrames</h2>
+          <div class="df-anatomy">
+            <table class="df-table">
+              <thead><tr><th class="df-idx"></th><th class="df-h">name</th><th class="df-h df-col">stadt</th></tr></thead>
+              <tbody>
+                <tr><td class="df-idx">0</td><td>Ernst Handel</td><td class="df-col">Graz</td></tr>
+                <tr class="df-row"><td class="df-idx">1</td><td>Piccolo und mehr</td><td class="df-col">Salzburg</td></tr>
+                <tr><td class="df-idx">2</td><td>Alfreds Futterkiste</td><td class="df-col">Berlin</td></tr>
+              </tbody>
+            </table>
+            <ul class="df-legend">
+              <li class="fragment lg-head"><span class="lg-chip head"></span>Spaltennamen: <code>df.columns</code></li>
+              <li class="fragment lg-idx"><span class="lg-chip idx"></span>Index: Zeilennummer ab 0</li>
+              <li class="fragment lg-row"><span class="lg-chip row"></span>Zeile: ein Datensatz</li>
+              <li class="fragment lg-col"><span class="lg-chip col"></span>Spalte: eine <strong>Series</strong>, <code>df["stadt"]</code></li>
+            </ul>
+          </div>
         </section>
-      </section>
-
-      <section>
-        <section data-markdown>
-          <textarea data-template>
-            ## Daten mit <code class="hljs-keyword">pandas</code> laden und speichern
-            * <code class="hljs-keyword">pandas</code> bietet Funktionen zum Laden (<code>read_*</code>) und Speichern (<code>to_*</code>) von Daten in verschiedenen Formaten, z.B. CSV, Excel, SQL-Datenbanken und mehr.
-
-            <img data-src="assets/4-3-read-to.svg" style="max-width: 70%; margin: 0; padding-top: 1em;">
-          </textarea>
-        </section>
-      </section>
-
-      <section>
-        <section data-markdown>
-          <textarea data-template>
-            ## Selektieren von Spalten
-            <img data-src="assets/4-4-1-subset-columns.svg" style="max-width: 70%; margin: 0; padding: 1em 0;">
-
-            * Über den Spaltennamen als Attribut oder als Schlüssel:<!-- .element: class="fragment" -->
-              ```python
-              # Als Attribut
-              selection = df.Name
-
-              # Als Schlüssel
-              selection = df['Name']
-              ```
-          </textarea>
-        </section>
-        <section data-markdown>
-          <textarea data-template>
-            ## Selektieren von Zeilen
-            <img data-src="assets/4-4-2-subset-rows.svg" style="max-width: 70%; margin: 0; padding: 1em 0;">
-          </textarea>
-        </section>
-        <section data-markdown>
-          <textarea data-template>
-            ## Selektieren von Zeilen und Spalten
-            <img data-src="assets/4-4-3-subset-columns-rows.svg" style="max-width: 70%; margin: 0; padding: 1em 0;">
-          </textarea>
+        <section id="nb-1">
+          <h2>Notebook</h2>
+          <p class="subtitle">Abschnitt 1: Vom Dictionary zum DataFrame</p>
+          <ul class="nb-tasks"><li><span class="nb-nr">1.1</span>DataFrame erstellen</li><li><span class="nb-nr">1.2</span>Durchschnitt einer Spalte</li></ul>
+          <p class="nb-time">ca. 10 Min.</p>
         </section>
       </section>
 
-      <section>
-        <section data-markdown>
-          <textarea data-template>
-            ## Neue Spalten aus<br> bestehenden Spalten erstellen
-            <img data-src="assets/4-5-1-new-column.svg" style="max-width: 70%; margin: 0; padding: 1em 0;">
-          </textarea>
+      <section data-abschnitt="Laden">
+        <section id="laden">
+          <h2>Daten laden und speichern</h2>
+          <pre><code class="python" data-trim data-noescape>
+# Ergebnis einer SQL-Abfrage laden (wie in Teil 3)
+customers = pd.read_sql_query(&quot;SELECT * FROM customers&quot;, db)
+
+# CSV-Datei laden, auch direkt aus dem Internet
+kampagnen = pd.read_csv(DATEN + &quot;kampagnen.csv&quot;)
+
+# Excel-Datei laden
+umsatz = pd.read_excel(&quot;umsatz.xlsx&quot;)
+
+# Tabelle als CSV-Datei speichern, ohne Zeilennummern
+kampagnen.to_csv(&quot;kampagnen.csv&quot;, index=False)
+</code></pre>
         </section>
-        <section data-markdown>
-          <textarea data-template>
-            ## Neue Spalten aus<br> mehreren bestehenden Spalten erstellen
-            <img data-src="assets/4-5-2-new-column-2.svg" style="max-width: 70%; margin: 0; padding: 1em 0;">
-          </textarea>
+        <section id="erster-blick">
+          <h2>Erster Blick auf die Daten</h2>
+          <table class="compare">
+            <thead><tr><th>Befehl</th><th>zeigt</th></tr></thead>
+            <tbody>
+              <tr><td><code>df.head()</code></td><td>die ersten 5 Zeilen</td></tr>
+              <tr><td><code>df.shape</code></td><td>Anzahl Zeilen und Spalten</td></tr>
+              <tr><td><code>df.dtypes</code></td><td>Datentyp jeder Spalte</td></tr>
+              <tr><td><code>df.info()</code></td><td>Spalten, Datentypen, fehlende Werte</td></tr>
+              <tr><td><code>df.describe()</code></td><td>Kennzahlen der Zahlenspalten</td></tr>
+            </tbody>
+          </table>
+          <p class="fragment">Vor jeder Auswertung: Was steht drin, und fehlt etwas?</p>
+        </section>
+        <section id="nb-2">
+          <h2>Notebook</h2>
+          <p class="subtitle">Abschnitt 2: Daten laden und erster Blick</p>
+          <ul class="nb-tasks"><li><span class="nb-nr">2.1</span>Produkte laden und zählen</li><li><span class="nb-nr">2.2</span>Höchsten Preis finden</li></ul>
+          <p class="nb-time">ca. 10 Min.</p>
         </section>
       </section>
 
-      <section>
-        <section data-markdown>
-          <textarea data-template>
-            ## Einzelne Spalten aggregieren
-            <img data-src="assets/4-6-1-aggregate-one.svg" style="max-width: 70%; margin: 0; padding: 1em 0;">
-          </textarea>
+      <section data-abschnitt="Filtern">
+        <section id="spalten-auswaehlen">
+          <h2>Spalten auswählen</h2>
+          <pre><code class="python" data-trim data-noescape>
+# eine Spalte: eine Series
+customers[&quot;Country&quot;]
+
+# mehrere Spalten: Liste von Namen, doppelte Klammern
+customers[[&quot;CustomerName&quot;, &quot;Country&quot;]]
+</code></pre>
+          <ul>
+            <li class="fragment">Wie <code class="hljs-keyword">SELECT</code> <code>CustomerName, Country</code> in SQL</li>
+            <li class="fragment">Das Ergebnis ist wieder eine Tabelle</li>
+          </ul>
         </section>
-        <section data-markdown>
-          <textarea data-template>
-            ## Mehrere Spalten aggregieren
-            <img data-src="assets/4-6-2-aggregate-many.svg" style="max-width: 70%; margin: 0; padding: 1em 0;">
-          </textarea>
+        <section data-state="no-header" id="filtern-ablauf">
+          <h2>Zeilen filtern<br>Schritt für Schritt</h2>
+          <div class="flt">
+            <div class="flt-code fragment" data-fragment-index="1"><code>bedingung = customers[&quot;Country&quot;] == <span class="hljs-string">&quot;Austria&quot;</span></code><span class="flt-line fragment" data-fragment-index="2"><code>customers[bedingung]</code></span></div>
+            <table class="df-table flt-table">
+              <thead><tr><th class="df-h">CustomerName</th><th class="df-h">Country</th><th class="df-h mk fragment" data-fragment-index="1">bedingung</th></tr></thead>
+              <tbody><tr class="f-false"><td>Alfreds Futterkiste</td><td>Germany</td><td class="mk fragment" data-fragment-index="1"><span class="mk-chip f">False</span></td></tr><tr class="f-true"><td>Ernst Handel</td><td>Austria</td><td class="mk fragment" data-fragment-index="1"><span class="mk-chip t">True</span></td></tr><tr class="f-false"><td>Folk och fä HB</td><td>Sweden</td><td class="mk fragment" data-fragment-index="1"><span class="mk-chip f">False</span></td></tr><tr class="f-true"><td>Piccolo und mehr</td><td>Austria</td><td class="mk fragment" data-fragment-index="1"><span class="mk-chip t">True</span></td></tr><tr class="f-false"><td>Richter Supermarkt</td><td>Switzerland</td><td class="mk fragment" data-fragment-index="1"><span class="mk-chip f">False</span></td></tr></tbody>
+            </table>
+            <span class="flt-step fragment" data-fragment-index="2"></span>
+            <p class="flt-note fragment" data-fragment-index="2">Nur Zeilen mit <code>True</code> bleiben: 2 von 5</p>
+            <p class="flt-short fragment" data-fragment-index="3">Kurzform in einer Zeile: <code>customers[customers[&quot;Country&quot;] == &quot;Austria&quot;]</code></p>
+          </div>
+        </section>
+        <section id="filtern-kombinieren">
+          <h2>Bedingungen kombinieren</h2>
+          <pre><code class="python" data-trim data-noescape>
+# und: beide Bedingungen erfüllt
+customers[(customers[&quot;Country&quot;] == &quot;Germany&quot;)
+          &amp; (customers[&quot;City&quot;] == &quot;Berlin&quot;)]
+
+# oder: mindestens eine Bedingung erfüllt
+customers[(customers[&quot;Country&quot;] == &quot;Austria&quot;)
+          | (customers[&quot;Country&quot;] == &quot;Switzerland&quot;)]
+</code></pre>
+          <ul>
+            <li class="fragment"><code>&amp;</code> statt <code>and</code>, <code>|</code> statt <code>or</code></li>
+            <li class="fragment">Jede Bedingung in runden Klammern</li>
+          </ul>
+        </section>
+        <section id="filtern-weitere">
+          <h2>Mehrere Werte und Text</h2>
+          <pre><code class="python" data-trim data-noescape>
+# Land ist eines von mehreren: wie IN in SQL
+laender = [&quot;Austria&quot;, &quot;Switzerland&quot;]
+customers[customers[&quot;Country&quot;].isin(laender)]
+
+# Name enthält einen Text: wie LIKE &#x27;%Market%&#x27; in SQL
+customers[customers[&quot;CustomerName&quot;].str.contains(&quot;Market&quot;)]
+</code></pre>
+          <ul>
+            <li class="fragment"><code>df[&quot;spalte&quot;].isin()</code> ersetzt mehrere Vergleiche mit <code>|</code></li>
+            <li class="fragment">Groß-/Kleinschreibung zählt: <code>&quot;market&quot;</code> findet nichts</li>
+          </ul>
+        </section>
+        <section id="nb-3">
+          <h2>Notebook</h2>
+          <p class="subtitle">Abschnitt 3: Auswählen und filtern</p>
+          <ul class="nb-tasks"><li><span class="nb-nr">3.1</span>Teure Produkte</li><li><span class="nb-nr">3.2</span>Kunden aus DACH</li><li><span class="nb-nr">3.3</span>Günstige Getränke</li></ul>
+          <p class="nb-time">ca. 15 Min.</p>
         </section>
       </section>
 
-      <section>
-        <section data-markdown>
-          <textarea data-template>
-            ## Umfangreiche Methoden zur Visualisierung von Daten
-            <img data-src="assets/4-7-plot.svg" style="max-width: 70%; margin: 0; padding: 1em 0;">
-          </textarea>
+      <section data-abschnitt="Neue Spalten">
+        <section id="sortieren">
+          <h2>Sortieren und neue Spalten</h2>
+          <pre><code class="python" data-trim data-noescape>
+# nach Preis sortieren, absteigend, dann die ersten 5
+produkte.sort_values(&quot;Price&quot;, ascending=False).head(5)
+
+# kürzer: die 3 teuersten Produkte
+produkte.nlargest(3, &quot;Price&quot;)
+
+# neue Spalte durch Zuweisung, für alle Zeilen auf einmal
+produkte[&quot;Brutto&quot;] = produkte[&quot;Price&quot;] * 1.2
+</code></pre>
+        </section>
+        <section id="apply">
+          <h2>Eigene Funktion anwenden</h2>
+          <pre><code class="python" data-trim data-noescape>
+# eigene Funktion aus Teil 3: Preisklasse für einen Preis
+def preisklasse(preis):
+    if preis &gt;= 50:
+        return &quot;hoch&quot;
+    elif preis &gt;= 20:
+        return &quot;mittel&quot;
+    else:
+        return &quot;niedrig&quot;
+
+# apply ruft preisklasse für jeden Wert der Spalte auf
+produkte[&quot;Klasse&quot;] = produkte[&quot;Price&quot;].apply(preisklasse)
+</code></pre>
+          <p class="fragment"><code>preisklasse</code> ohne Klammern:<br>Die Funktion wird übergeben, nicht aufgerufen</p>
+        </section>
+        <section id="nb-4">
+          <h2>Notebook</h2>
+          <p class="subtitle">Abschnitt 4: Sortieren und neue Spalten</p>
+          <ul class="nb-tasks"><li><span class="nb-nr">4.1</span>Die drei günstigsten Produkte</li><li><span class="nb-nr">4.2</span>Conversion-Rate berechnen</li><li><span class="nb-nr">4.3</span>Zone mit eigener Funktion</li></ul>
+          <p class="nb-time">ca. 15 Min.</p>
         </section>
       </section>
 
-      <section>
-        <section>
+      <section data-abschnitt="Gruppieren">
+        <section id="gruppieren">
+          <h2>Gruppieren und aggregieren</h2>
+          <pre class="code-small"><code class="python" data-trim data-noescape>
+# Anzahl pro Land, die häufigsten zuerst
+customers[&quot;Country&quot;].value_counts()
+# dasselbe mit groupby, nach Land sortiert
+customers.groupby(&quot;Country&quot;).size()
+
+# Mittelwert und Maximum des Preises pro Kategorie
+produkte.groupby(&quot;CategoryID&quot;)[&quot;Price&quot;].agg([&quot;mean&quot;, &quot;max&quot;])
+
+# Ergebnis wieder als Tabelle, Anzahl in der Spalte Kunden
+customers.groupby(&quot;Country&quot;).size().reset_index(name=&quot;Kunden&quot;)
+</code></pre>
+          <ul>
+            <li class="fragment">Wie <code class="hljs-keyword">GROUP BY</code>: eine Zeile pro Gruppe</li>
+          </ul>
+        </section>
+        <section data-state="no-header" id="gruppieren-prinzip">
+          <h2>groupby: eine Zeile pro Gruppe</h2>
+          <div class="gb-viz">
+            <div class="gb-col"><span class="gb-chip g">Germany</span><span class="gb-chip a">Austria</span><span class="gb-chip g">Germany</span><span class="gb-chip s">Switzerland</span><span class="gb-chip g">Germany</span><span class="gb-chip a">Austria</span></div>
+            <div class="gb-arrow fragment" data-fragment-index="1"><code>.groupby(&quot;Country&quot;)</code></div>
+            <div class="gb-col fragment" data-fragment-index="1"><div class="gb-group a"><span>Austria</span><span>Austria</span></div><div class="gb-group g"><span>Germany</span><span>Germany</span><span>Germany</span></div><div class="gb-group s"><span>Switzerland</span></div></div>
+            <div class="gb-arrow fragment" data-fragment-index="2"><code>.size()</code></div>
+            <div class="gb-col gb-results fragment" data-fragment-index="2"><div class="gb-res a"><span>Austria</span><b>2</b></div><div class="gb-res g"><span>Germany</span><b>3</b></div><div class="gb-res s"><span>Switzerland</span><b>1</b></div></div>
+          </div>
+          <div class="gb-code"><code>customers<span class="fragment" data-fragment-index="1">.groupby(<span class="hljs-string">&quot;Country&quot;</span>)</span><span class="fragment" data-fragment-index="2">.size()</span></code></div>
+        </section>
+        <section id="nb-5">
+          <h2>Notebook</h2>
+          <p class="subtitle">Abschnitt 5: Gruppieren</p>
+          <ul class="nb-tasks"><li><span class="nb-nr">5.1</span>Kunden pro Land</li><li><span class="nb-nr">5.2</span>Preis pro Kategorie</li><li><span class="nb-nr">5.3</span>Bestellungen pro Mitarbeiter</li></ul>
+          <p class="nb-time">ca. 20 Min.</p>
+        </section>
+      </section>
+
+      <section data-abschnitt="Verbinden">
+        <section id="verbinden">
+          <h2>Tabellen verbinden</h2>
+          <pre class="code-small"><code class="python" data-trim data-noescape>
+# Kategorienamen zu den Produkten holen: wie JOIN
+produkte.merge(kategorien, on=&quot;CategoryID&quot;)
+
+# alle Kunden, auch ohne Bestellung: wie LEFT JOIN
+mit_bestellung = customers.merge(bestellungen, on=&quot;CustomerID&quot;, how=&quot;left&quot;)
+
+# Kunden ohne Bestellung: OrderID fehlt (NaN)
+mit_bestellung[mit_bestellung[&quot;OrderID&quot;].isna()]
+</code></pre>
+        </section>
+        <section data-state="no-header" id="verbinden-prinzip">
+          <h2>merge: über den Schlüssel verbinden</h2>
+          <div class="mg-viz">
+            <div class="mg-tables">
+              <div><p class="mg-cap">produkte</p><table class="df-table"><thead><tr><th class="df-h">ProductName</th><th class="df-h">CategoryID</th></tr></thead><tbody><tr><td>Chai</td><td class="mg-key k1">1</td></tr><tr><td>Chang</td><td class="mg-key k1">1</td></tr><tr><td>Aniseed Syrup</td><td class="mg-key k2">2</td></tr><tr><td>Tofu</td><td class="mg-key k7">7</td></tr></tbody></table></div>
+              <div><p class="mg-cap">kategorien</p><table class="df-table"><thead><tr><th class="df-h">CategoryID</th><th class="df-h">CategoryName</th></tr></thead><tbody><tr><td class="mg-key k1">1</td><td>Beverages</td></tr><tr><td class="mg-key k2">2</td><td>Condiments</td></tr><tr><td class="mg-key k7">7</td><td>Produce</td></tr></tbody></table></div>
+            </div>
+            <div class="mg-result fragment" data-fragment-index="2"><p class="mg-cap">Ergebnis</p><table class="df-table"><thead><tr><th class="df-h">ProductName</th><th class="df-h">CategoryID</th><th class="df-h">CategoryName</th></tr></thead><tbody><tr><td>Chai</td><td class="mg-key k1">1</td><td class="mg-new k1">Beverages</td></tr><tr><td>Chang</td><td class="mg-key k1">1</td><td class="mg-new k1">Beverages</td></tr><tr><td>Aniseed Syrup</td><td class="mg-key k2">2</td><td class="mg-new k2">Condiments</td></tr><tr><td>Tofu</td><td class="mg-key k7">7</td><td class="mg-new k7">Produce</td></tr></tbody></table></div>
+            <span class="mg-step fragment" data-fragment-index="1"></span>
+          </div>
+          <div class="gb-code"><code>produkte.merge(kategorien, on=<span class="hljs-string">&quot;CategoryID&quot;</span>)</code></div>
+        </section>
+        <section id="nb-6">
+          <h2>Notebook</h2>
+          <p class="subtitle">Abschnitt 6: Tabellen verbinden</p>
+          <ul class="nb-tasks"><li><span class="nb-nr">6.1</span>Gesamtumsatz berechnen</li><li><span class="nb-nr">6.2</span>Umsatz pro Kategorie</li></ul>
+          <p class="nb-time">ca. 15 Min.</p>
+        </section>
+      </section>
+
+      <section data-abschnitt="Aufbereiten">
+        <section id="aufbereiten">
+          <h2>Daten aufbereiten</h2>
+          <table class="compare clean-table">
+            <thead><tr><th>Problem</th><th>erkennen</th><th>beheben</th></tr></thead>
+            <tbody>
+              <tr><td>fehlende Werte</td><td><code>df.isna().sum()</code></td><td><code>df.dropna()</code><br><code>df[&quot;spalte&quot;].fillna()</code></td></tr>
+              <tr><td>Leerzeichen,<br>Schreibweise</td><td><code>df[&quot;spalte&quot;].unique()</code></td><td><code>df[&quot;spalte&quot;].str.strip()</code><br><code>.str.lower()</code>, <code>.str.title()</code></td></tr>
+              <tr><td>Duplikate</td><td><code>df.duplicated().sum()</code></td><td><code>df.drop_duplicates()</code></td></tr>
+              <tr><td>Datum als Text</td><td><code>df.dtypes</code></td><td><code>pd.to_datetime()</code></td></tr>
+              <tr><td>unplausible Werte</td><td><code>df.describe()</code></td><td>filtern</td></tr>
+            </tbody>
+          </table>
+          <p class="fragment">Echte Daten sind selten sauber:<br>erst prüfen, dann auswerten</p>
+        </section>
+        <section data-state="no-header" id="doku">
+          <h2>Funktionen nachschlagen</h2>
+          <div class="doku">
+            <img data-src="assets/4-2-pandas-doku.png" alt="pandas-Dokumentation zu DataFrame.drop_duplicates: links die Liste der Funktionen, rechts Aufruf und Parameter">
+            <span class="doku-mk fragment" data-fragment-index="1" style="left: 23.5%; top: 48%">1</span>
+            <span class="doku-mk fragment" data-fragment-index="2" style="left: 27.6%; top: 38.6%">2</span>
+            <span class="doku-mk fragment" data-fragment-index="3" style="left: 27.6%; top: 63.3%">3</span>
+          </div>
+          <ul class="doku-legend">
+            <li class="fragment" data-fragment-index="1"><span class="doku-nr">1</span>Links alle Funktionen, hier für DataFrames</li>
+            <li class="fragment" data-fragment-index="2"><span class="doku-nr">2</span>Der Aufruf mit Parametern und Standardwerten</li>
+            <li class="fragment" data-fragment-index="3"><span class="doku-nr">3</span>Was jeder Parameter bewirkt, weiter unten Beispiele</li>
+          </ul>
+          <p class="source"><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html" target="_blank" rel="noopener">pandas.pydata.org</a>, API reference</p>
+        </section>
+        <section data-state="no-header" id="aufbereiten-ablauf">
+          <h2>Aufbereitung Schritt für Schritt</h2>
+          <div class="cl-viz r-stack">
+              <div class="fragment fade-out print-hide" data-fragment-index="1">
+                <p class="cl-label"><span class="cl-nr">0</span>Rohdaten aus dem Webformular</p>
+                <div class="cl-code"><code>anmeldungen = pd.read_csv(DATEN + &quot;newsletter-anmeldungen.csv&quot;)</code></div>
+                <table class="df-table cl-table"><thead><tr><th class="df-h">email</th><th class="df-h">land</th><th class="df-h">anmeldedatum</th></tr></thead><tbody><tr><td>anna.berger@example.com</td><td>Austria</td><td>02.09.2026</td></tr><tr><td><span class="sp">␣</span>Emma.Bauer@example.com</td><td>AUSTRIA</td><td>09.09.2026</td></tr><tr><td>clara.wagner@example.com</td><td><span class="sp">␣</span>austria<span class="sp">␣</span></td><td>05.09.2026</td></tr><tr><td class="cl-nan">NaN</td><td>Austria</td><td>15.09.2026</td></tr><tr><td>anna.berger@example.com</td><td>Austria</td><td>21.09.2026</td></tr><tr><td>ida.lang@example.com</td><td class="cl-nan">NaN</td><td>22.09.2026</td></tr></tbody></table>
+              </div>
+              <div class="fragment current-visible" data-fragment-index="1">
+                <p class="cl-label"><span class="cl-nr">1</span>Land vereinheitlichen</p>
+                <div class="cl-code"><code>sauber[&quot;land&quot;] = sauber[&quot;land&quot;].str.strip().str.title()</code></div>
+                <table class="df-table cl-table"><thead><tr><th class="df-h">email</th><th class="df-h">land</th><th class="df-h">anmeldedatum</th></tr></thead><tbody><tr><td>anna.berger@example.com</td><td>Austria</td><td>02.09.2026</td></tr><tr><td><span class="sp">␣</span>Emma.Bauer@example.com</td><td class="cl-new">Austria</td><td>09.09.2026</td></tr><tr><td>clara.wagner@example.com</td><td class="cl-new">Austria</td><td>05.09.2026</td></tr><tr><td class="cl-nan">NaN</td><td>Austria</td><td>15.09.2026</td></tr><tr><td>anna.berger@example.com</td><td>Austria</td><td>21.09.2026</td></tr><tr><td>ida.lang@example.com</td><td class="cl-nan">NaN</td><td>22.09.2026</td></tr></tbody></table>
+              </div>
+              <div class="fragment current-visible" data-fragment-index="2">
+                <p class="cl-label"><span class="cl-nr">2</span>Zeilen ohne E-Mail entfernen</p>
+                <div class="cl-code"><code>sauber = sauber.dropna(subset=[&quot;email&quot;])</code></div>
+                <table class="df-table cl-table"><thead><tr><th class="df-h">email</th><th class="df-h">land</th><th class="df-h">anmeldedatum</th></tr></thead><tbody><tr><td>anna.berger@example.com</td><td>Austria</td><td>02.09.2026</td></tr><tr><td><span class="sp">␣</span>Emma.Bauer@example.com</td><td>Austria</td><td>09.09.2026</td></tr><tr><td>clara.wagner@example.com</td><td>Austria</td><td>05.09.2026</td></tr><tr class="cl-del"><td class="cl-nan">NaN</td><td>Austria</td><td>15.09.2026</td></tr><tr><td>anna.berger@example.com</td><td>Austria</td><td>21.09.2026</td></tr><tr><td>ida.lang@example.com</td><td class="cl-nan">NaN</td><td>22.09.2026</td></tr></tbody></table>
+              </div>
+              <div class="fragment current-visible" data-fragment-index="3">
+                <p class="cl-label"><span class="cl-nr">3</span>E-Mail vereinheitlichen</p>
+                <div class="cl-code"><code>sauber[&quot;email&quot;] = sauber[&quot;email&quot;].str.strip().str.lower()</code></div>
+                <table class="df-table cl-table"><thead><tr><th class="df-h">email</th><th class="df-h">land</th><th class="df-h">anmeldedatum</th></tr></thead><tbody><tr><td>anna.berger@example.com</td><td>Austria</td><td>02.09.2026</td></tr><tr><td class="cl-new">emma.bauer@example.com</td><td>Austria</td><td>09.09.2026</td></tr><tr><td>clara.wagner@example.com</td><td>Austria</td><td>05.09.2026</td></tr><tr><td>anna.berger@example.com</td><td>Austria</td><td>21.09.2026</td></tr><tr><td>ida.lang@example.com</td><td class="cl-nan">NaN</td><td>22.09.2026</td></tr></tbody></table>
+              </div>
+              <div class="fragment current-visible" data-fragment-index="4">
+                <p class="cl-label"><span class="cl-nr">4</span>Doppelte Anmeldung entfernen</p>
+                <div class="cl-code"><code>sauber = sauber.drop_duplicates(subset=[&quot;email&quot;])</code></div>
+                <table class="df-table cl-table"><thead><tr><th class="df-h">email</th><th class="df-h">land</th><th class="df-h">anmeldedatum</th></tr></thead><tbody><tr><td>anna.berger@example.com</td><td>Austria</td><td>02.09.2026</td></tr><tr><td>emma.bauer@example.com</td><td>Austria</td><td>09.09.2026</td></tr><tr><td>clara.wagner@example.com</td><td>Austria</td><td>05.09.2026</td></tr><tr class="cl-del"><td>anna.berger@example.com</td><td>Austria</td><td>21.09.2026</td></tr><tr><td>ida.lang@example.com</td><td class="cl-nan">NaN</td><td>22.09.2026</td></tr></tbody></table>
+              </div>
+              <div class="fragment current-visible" data-fragment-index="5">
+                <p class="cl-label"><span class="cl-nr">5</span>Fehlendes Land ersetzen</p>
+                <div class="cl-code"><code>sauber[&quot;land&quot;] = sauber[&quot;land&quot;].fillna(&quot;unbekannt&quot;)</code></div>
+                <table class="df-table cl-table"><thead><tr><th class="df-h">email</th><th class="df-h">land</th><th class="df-h">anmeldedatum</th></tr></thead><tbody><tr><td>anna.berger@example.com</td><td>Austria</td><td>02.09.2026</td></tr><tr><td>emma.bauer@example.com</td><td>Austria</td><td>09.09.2026</td></tr><tr><td>clara.wagner@example.com</td><td>Austria</td><td>05.09.2026</td></tr><tr><td>ida.lang@example.com</td><td class="cl-new">unbekannt</td><td>22.09.2026</td></tr></tbody></table>
+              </div>
+              <div class="fragment" data-fragment-index="6">
+                <p class="cl-label"><span class="cl-nr">6</span>Text in Datum umwandeln</p>
+                <div class="cl-code"><code>sauber[&quot;anmeldedatum&quot;] = pd.to_datetime(sauber[&quot;anmeldedatum&quot;], format=&quot;%d.%m.%Y&quot;)</code></div>
+                <table class="df-table cl-table"><thead><tr><th class="df-h">email</th><th class="df-h">land</th><th class="df-h">anmeldedatum</th></tr></thead><tbody><tr><td>anna.berger@example.com</td><td>Austria</td><td class="cl-new">2026-09-02</td></tr><tr><td>emma.bauer@example.com</td><td>Austria</td><td class="cl-new">2026-09-09</td></tr><tr><td>clara.wagner@example.com</td><td>Austria</td><td class="cl-new">2026-09-05</td></tr><tr><td>ida.lang@example.com</td><td>unbekannt</td><td class="cl-new">2026-09-22</td></tr></tbody></table>
+              </div>
+            </div>
+          <p class="lv-legend-line"><span class="sv-legend new">geändert</span> <span class="sv-legend added">entfernt</span> <span class="sp">␣</span> Leerzeichen</p>
+        </section>
+        <section id="nb-7">
+          <h2>Notebook</h2>
+          <p class="subtitle">Abschnitt 7: Daten aufbereiten</p>
+          <ul class="nb-tasks"><li><span class="nb-nr">7.1</span>Land vereinheitlichen</li><li><span class="nb-nr">7.2</span>E-Mails bereinigen, Duplikate entfernen</li><li><span class="nb-nr">7.3</span>Fehlendes Land ersetzen</li><li><span class="nb-nr">7.4</span>Anmeldungen pro Monat</li><li><span class="nb-nr">7.5</span>Durchschnittsalter, nur plausible Werte</li></ul>
+          <p class="nb-time">ca. 25 Min.</p>
+        </section>
+      </section>
+
+      <section data-abschnitt="Fehler und Export">
+        <section id="fehler">
+          <h2>Typische Fehler</h2>
+          <table class="compare">
+            <thead><tr><th>Meldung</th><th>typische Ursache</th></tr></thead>
+            <tbody>
+              <tr><td><code>KeyError: 'country'</code></td><td>Spaltenname falsch geschrieben</td></tr>
+              <tr><td><code>ValueError: The truth value<br>of a Series is ambiguous</code></td><td><code>and</code> statt <code>&amp;</code>, Klammern fehlen</td></tr>
+              <tr><td><code>SettingWithCopyWarning</code></td><td>beim Filtern <code>df[bedingung].copy()</code></td></tr>
+            </tbody>
+          </table>
+          <p class="fragment">Wie in Teil 3: die letzte Zeile der Meldung zuerst lesen</p>
+        </section>
+        <section id="nb-8">
+          <h2>Notebook</h2>
+          <p class="subtitle">Abschnitt 8: Typische Fehler und Export</p>
+          <ul class="nb-tasks"><li><span class="nb-nr">8.1</span>KeyError beheben</li><li><span class="nb-nr">8.2</span>Bedingung reparieren</li></ul>
+          <p class="nb-time">ca. 5 Min.</p>
+        </section>
+      </section>
+
+      <section data-abschnitt="Praxisfall">
+        <section id="praxisfall">
+          <h2>Kampagne A oder B?</h2>
+          <pre class="code-small"><code class="python" data-trim data-noescape>
+# insgesamt: Kontakte und Conversions pro Kampagne summieren
+gesamt = kampagnen.groupby(&quot;kampagne&quot;)[[&quot;kontakte&quot;, &quot;conversions&quot;]].sum()
+gesamt[&quot;rate&quot;] = gesamt[&quot;conversions&quot;] / gesamt[&quot;kontakte&quot;]
+
+# pro Gerät: Rate je Zeile, nach Gerät sortiert
+kampagnen[&quot;rate&quot;] = kampagnen[&quot;conversions&quot;] / kampagnen[&quot;kontakte&quot;]
+kampagnen.sort_values([&quot;geraet&quot;, &quot;kampagne&quot;])
+</code></pre>
+          <ul>
+            <li class="fragment">Insgesamt liegt B vorne (12 % gegen 7 %)</li>
+            <li class="fragment">Pro Gerät liegt A vorne:<br>das Simpson-Paradoxon aus der Intro</li>
+          </ul>
+        </section>
+        <section id="nb-9">
+          <h2>Notebook</h2>
+          <p class="subtitle">Abschnitt 9: Praxisfall</p>
+          <ul class="nb-tasks"><li><span class="nb-nr">9.1</span>Rate pro Kampagne</li><li><span class="nb-nr">9.2</span>Rate pro Gerät und Kampagne</li></ul>
+          <p class="nb-time">ca. 10 Min. (optional)</p>
+        </section>
+      </section>
+
+      <section data-abschnitt="Zusammenfassung">
+        <section id="weg-durch-die-daten">
+          <h2>Der Weg durch die Daten</h2>
+          <ol class="pd-steps"><li><span class="ab-nr">1</span><strong>Laden</strong><code>pd.read_csv(), pd.read_sql_query()</code></li><li><span class="ab-nr">2</span><strong>Prüfen</strong><code>df.head(), df.info(), df.isna()</code></li><li><span class="ab-nr">3</span><strong>Bereinigen</strong><code>df[&quot;spalte&quot;].str.strip(), df.dropna(),<br>df.drop_duplicates(), pd.to_datetime()</code></li><li><span class="ab-nr">4</span><strong>Auswählen</strong><code>df[[…]], df[bedingung], df.sort_values()</code></li><li><span class="ab-nr">5</span><strong>Verbinden und gruppieren</strong><code>df.merge(), df.groupby()</code></li><li><span class="ab-nr">6</span><strong>Weitergeben</strong><code>df.to_csv(), Altair (Teil 5)</code></li></ol>
+        </section>
+      </section>
+
+      <section data-abschnitt="Abschluss">
+        <section id="abschluss-fragen">
           <h2>Fragen?</h2>
         </section>
-        <section>
-          <h2>Nächste Schritte</h2>
-            <ul>
-              <li style="padding-bottom: 1em;">Review Folien & Materialien der heutigen Einheit</li>
-              <li style="padding-bottom: 1em;">1. Gruppenübung:
-                <ul>
-                  <li>Angabe diese Woche auf Moodle verfügbar</li>
-                  <li>Abgabe bis So. 11.01.2026</li>
-                </ul>
-              </li>
-              <li>Nächste Einheit: Mo. 14.01.2026 18:30</li>
-            </ul>
+        <section id="abschluss-gruppenuebungen">
+          <h2>Gruppenübungen</h2>
+          <ul>
+            <li>Gruppenübung 1: Abgabe bis So.&nbsp;13.12.2026</li>
+            <li>Gruppenübung 2 mit pandas und Altair<br>folgt nach Teil 5, Abgabe bis So.&nbsp;10.01.2027</li>
+          </ul>
         </section>
-        <section>
+        <section id="abschluss-naechste-schritte">
+          <h2>Nächste Schritte</h2>
+          <ul>
+            <li>Folien, Skriptum und Notebook auf der Kursseite</li>
+            <li>Offene Abschnitte im Notebook abschließen</li>
+            <li>Gruppenübung 1 fertigstellen</li>
+            <li>Nächster Termin: Mo. 14.12.2026, 18:30, B516<br>Teil 5: Visualisierung mit Altair</li>
+          </ul>
+        </section>
+        <section id="abschluss-danke">
           <h2>Danke und schönen Abend!</h2>
         </section>
       </section>
     </div>
   </div>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js" integrity="sha512-sMRSj1Ns64C2OE6VNS7WrV63OHW7dLAvi96CXRoy9AEe/tKF+868fhUJpc5ZKS166lwhe2ArCYjFitLJUY+VWA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/markdown/markdown.min.js" integrity="sha512-4exkEeyVuaWUFKozXl6L3UCugl6ai1cKnrVFkWUstdrNB2sDxxmPEaHBzTlYm9wX78EjPzEBG0s8k37oPeUFIw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script> 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/markdown/markdown.min.js" integrity="sha512-4exkEeyVuaWUFKozXl6L3UCugl6ai1cKnrVFkWUstdrNB2sDxxmPEaHBzTlYm9wX78EjPzEBG0s8k37oPeUFIw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/notes/notes.min.js" integrity="sha512-tDzEYXTFwGOO3tWp8oTV3yGeZ4lG4gUt+tJFQTsP7W4jV/MJ1Rgr6m9aICicjh/ymL5GD6jkHXDi9cHKfctFGQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/highlight/highlight.min.js" integrity="sha512-xkVKkN0o7xECTHSUZ9zdsBYRXiAKH7CZ3aICpW6aQJZsufVVRLhEBTDjTpC1tPzm+gNZiOeW174zXAB2fOLsTg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script>

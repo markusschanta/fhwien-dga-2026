@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="de">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kapitel 4: Daten mit pandas · Skriptum</title>
+  <meta name="description" content="Skriptum zur Lehrveranstaltung Datengewinnung &amp; -aufbereitung, FH Wien der WKW: Kapitel 4, Daten mit pandas.">
+  <link rel="icon" type="image/png" href="../slides/assets/0-logo-fh.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="skriptum.css">
+</head>
+
+<body>
+  <div class="page">
+  <main>
+    <a class="back" href="../index.html">← Zur Kursseite</a>
+
+    <p class="eyebrow">Skriptum · Datengewinnung &amp; -aufbereitung · WS 2026/27</p>
+    <h1>Kapitel 4: Daten mit pandas</h1>
+
+    <div class="box lead">
+      <p>Mit SQL lassen sich Fragen an eine Datenbank richten, mit Python lassen sich Abläufe automatisieren. Die Bibliothek pandas verbindet beides: Sie lädt Tabellen aus Datenbanken und Dateien, bereinigt sie und wertet sie aus, Schritt für Schritt und jederzeit wiederholbar. Dieses Kapitel stellt die wichtigsten Arbeitsschritte vor und setzt dabei einen Schwerpunkt auf die Aufbereitung unvollständiger und uneinheitlicher Daten.</p>
+    </div>
+
+
+    <nav class="toc" aria-label="Inhalt">
+      <h2>Inhalt</h2>
+      <ol>
+        <li><a href="#ueberblick">pandas im Überblick</a></li>
+        <li><a href="#dataframe">DataFrame und Series</a></li>
+        <li><a href="#laden">Daten laden und speichern</a></li>
+        <li><a href="#filtern">Spalten auswählen und Zeilen filtern</a></li>
+        <li><a href="#spalten">Sortieren und neue Spalten</a></li>
+        <li><a href="#gruppieren">Gruppieren und aggregieren</a></li>
+        <li><a href="#verbinden">Tabellen verbinden</a></li>
+        <li><a href="#aufbereiten">Daten aufbereiten</a></li>
+        <li><a href="#praxis">Praxisbeispiel: Kampagne A oder B?</a></li>
+        <li><a href="#vergleich">SQL und pandas im Vergleich</a></li>
+        <li><a href="#typische-fehler">Typische Fehler</a></li>
+        <li><a href="#ausprobieren">Zum Ausprobieren</a></li>
+        <li><a href="#begriffe">Begriffe</a></li>
+      </ol>
+    </nav>
+
+    <!-- 1 -->
+    <h2 id="ueberblick">1. pandas im Überblick</h2>
+    <p><strong>pandas</strong> ist die gebräuchlichste Python-Bibliothek für Tabellen. Sie verbindet, was in den bisherigen Kapiteln getrennt war: Wie mit SQL lassen sich Tabellen filtern, gruppieren und verknüpfen, wie in Python lässt sich jeder Schritt als Code festhalten, wiederholen und mit eigenen Funktionen erweitern. Anders als SQL arbeitet pandas nicht nur mit Datenbanken, sondern ebenso mit CSV- und Excel-Dateien oder Daten aus dem Internet.</p>
+    <ul>
+      <li><strong>Gegenüber Excel:</strong> Jeder Schritt steht als Code da. Kommen im nächsten Monat neue Daten, genügt es, die Datei neu zu laden und den Code erneut auszuführen.</li>
+      <li><strong>Gegenüber SQL:</strong> pandas arbeitet Schritt für Schritt mit Zwischenergebnissen in Variablen und eignet sich besonders zum <strong>Aufbereiten</strong>, also zum Bereinigen unvollständiger oder uneinheitlicher Daten.</li>
+      <li><strong>Ausblick:</strong> Die Ergebnisse von pandas sind die Grundlage für Diagramme mit Altair in Kapitel 5.</li>
+    </ul>
+    <p>Eine <strong>Bibliothek</strong> ist fertiger Code, den andere geschrieben haben und der sich in jedes Programm laden lässt. pandas wurde 2008 von Wes McKinney für Finanzanalysen entwickelt, ist Open Source und kostenlos und gilt heute als Standardwerkzeug für Datenanalyse in Python. In Google Colab ist pandas bereits installiert.</p>
+    <p>Geladen wird die Bibliothek mit <code>import pandas as pd</code>. <code>import</code> lädt sie (einmal pro Sitzung), <code>as pd</code> vergibt den allgemein üblichen Kurznamen. Funktionen aus pandas tragen danach <code>pd.</code> als Vorsilbe, etwa <code>pd.DataFrame()</code> oder <code>pd.read_csv()</code>. Fehlt der Import, meldet Python einen <code>NameError</code>, weil <code>pd</code> unbekannt ist.</p>
+    <p>Die Beispiele lassen sich im <a href="https://colab.research.google.com/github/markusschanta/fhwien-dga-2026/blob/main/notebooks/4-pandas.ipynb" target="_blank" rel="noopener">Übungsnotebook zu Teil 4</a> nachvollziehen. In Colab genügt es, einen DataFrame in die letzte Zeile einer Zelle zu schreiben, um ihn als Tabelle anzuzeigen. Die Beispiele dieses Skriptums verwenden <code>print()</code>, damit jede Ausgabe eindeutig zugeordnet ist.</p>
+
+    <!-- 2 -->
+    <h2 id="dataframe">2. DataFrame und Series</h2>
+    <p>In Kapitel 3 wurde eine Tabelle als <strong>Liste von Dictionaries</strong> dargestellt. pandas macht daraus einen <strong>DataFrame</strong>: eine Tabelle mit benannten Spalten und einem <strong>Index</strong>, der die Zeilen ab 0 nummeriert.</p>
+<pre><code class="language-python">import pandas as pd
+
+kunden = [
+    {&quot;name&quot;: &quot;Ernst Handel&quot;, &quot;stadt&quot;: &quot;Graz&quot;, &quot;land&quot;: &quot;Austria&quot;},
+    {&quot;name&quot;: &quot;Piccolo und mehr&quot;, &quot;stadt&quot;: &quot;Salzburg&quot;, &quot;land&quot;: &quot;Austria&quot;},
+    {&quot;name&quot;: &quot;Alfreds Futterkiste&quot;, &quot;stadt&quot;: &quot;Berlin&quot;, &quot;land&quot;: &quot;Germany&quot;},
+]
+df = pd.DataFrame(kunden)
+print(df)</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">                  name     stadt     land
+0         Ernst Handel      Graz  Austria
+1     Piccolo und mehr  Salzburg  Austria
+2  Alfreds Futterkiste    Berlin  Germany</pre>
+    <p><code>df.shape</code> gibt die Anzahl der Zeilen und Spalten an:</p>
+<pre><code class="language-python">print(df.shape)</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">(3, 3)</pre>
+    <p><code>df.columns</code> enthält die Spaltennamen; <code>list()</code> macht daraus eine einfache Liste:</p>
+<pre><code class="language-python">print(list(df.columns))</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">[&#x27;name&#x27;, &#x27;stadt&#x27;, &#x27;land&#x27;]</pre>
+    <p>Eine einzelne Spalte ist eine <strong>Series</strong>: eine Folge von Werten mit demselben Index. Methoden wie <code>df["spalte"].mean()</code>, <code>df["spalte"].sum()</code>, <code>df["spalte"].min()</code> oder <code>df["spalte"].max()</code> arbeiten auf einer Series.</p>
+<pre><code class="language-python">print(df[&quot;stadt&quot;])</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">0        Graz
+1    Salzburg
+2      Berlin
+Name: stadt, dtype: object</pre>
+    <p>Ein DataFrame lässt sich auch aus einem <strong>Dictionary von Listen</strong> erstellen; jeder Schlüssel wird zu einer Spalte:</p>
+<pre><code class="language-python">preise = pd.DataFrame({
+    &quot;produkt&quot;: [&quot;Chai&quot;, &quot;Chang&quot;, &quot;Tofu&quot;],
+    &quot;preis&quot;: [18.0, 19.0, 23.25],
+})
+print(preise)</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">  produkt  preis
+0    Chai  18.00
+1   Chang  19.00
+2    Tofu  23.25</pre>
+    <p>Der Durchschnittspreis der Spalte <code>preis</code>:</p>
+<pre><code class="language-python">print(preise[&quot;preis&quot;].mean())</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">20.083333333333332</pre>
+
+    <!-- 3 -->
+    <h2 id="laden">3. Daten laden und speichern</h2>
+    <p>Für die meisten Formate gibt es eine Funktion zum Laden (<code>pd.read_…</code>) und eine Methode zum Speichern (<code>df.to_…</code>). Die Beispiele in diesem Kapitel verwenden die aus Kapitel 2 bekannte Beispieldatenbank sowie zwei CSV-Dateien zum Kurs. Die folgende Zelle stellt die Datenbank in der Variable <code>db</code> bereit, wie in Kapitel 3, Abschnitt 13:</p>
+<pre><code class="language-python">import sqlite3
+from urllib.request import urlopen
+
+GITHUB_URL = &quot;https://raw.githubusercontent.com/markusschanta/w3schools-database/refs/heads/master/w3schools.sqllite.sql&quot;
+create_sql = urlopen(GITHUB_URL).read().decode()
+db = sqlite3.connect(&quot;:memory:&quot;)
+db.executescript(create_sql)
+
+DATEN = &quot;https://raw.githubusercontent.com/markusschanta/fhwien-dga-2026/main/data/&quot;</code></pre>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Quelle</th><th>Laden</th><th>Speichern</th></tr></thead>
+        <tbody><tr><td>Datenbank (SQL-Abfrage)</td><td><code>pd.read_sql_query(sql, db)</code></td><td><code>df.to_sql(...)</code></td></tr><tr><td>CSV-Datei</td><td><code>pd.read_csv(&quot;datei.csv&quot;)</code></td><td><code>df.to_csv(&quot;datei.csv&quot;, index=False)</code></td></tr><tr><td>Excel-Datei</td><td><code>pd.read_excel(&quot;datei.xlsx&quot;)</code></td><td><code>df.to_excel(&quot;datei.xlsx&quot;, index=False)</code></td></tr></tbody>
+      </table>
+    </div>
+<pre><code class="language-python"># Ergebnis einer SQL-Abfrage laden
+customers = pd.read_sql_query(&quot;SELECT * FROM customers&quot;, db)
+
+# CSV-Datei laden, hier direkt aus dem Internet
+kampagnen = pd.read_csv(DATEN + &quot;kampagnen.csv&quot;)
+print(kampagnen)</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">  kampagne   geraet  kontakte  conversions
+0        A  Desktop       600           90
+1        A   Mobile      2400          120
+2        B  Desktop      2000          280
+3        B   Mobile       500           20</pre>
+    <p><code>pd.read_csv()</code> liest Dateien direkt aus dem Internet, wenn statt eines Dateinamens eine Adresse angegeben wird. Beim Speichern verhindert <code>index=False</code>, dass die Zeilennummern als zusätzliche Spalte in der Datei landen. In Colab erscheinen gespeicherte Dateien links unter „Dateien“ und lassen sich von dort herunterladen.</p>
+    <h3>3.1. Erster Blick auf die Daten</h3>
+    <p>Vor jeder Auswertung lohnt ein kurzer Überblick: Wie viele Zeilen und Spalten gibt es, welche Datentypen, fehlen Werte?</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Befehl</th><th>zeigt</th></tr></thead>
+        <tbody><tr><td><code>df.head()</code></td><td>die ersten fünf Zeilen (<code>df.head(10)</code>: die ersten zehn)</td></tr><tr><td><code>df.shape</code></td><td>Anzahl der Zeilen und Spalten</td></tr><tr><td><code>df.dtypes</code></td><td>Datentyp jeder Spalte</td></tr><tr><td><code>df.info()</code></td><td>Spalten, Datentypen und Anzahl der vorhandenen Werte</td></tr><tr><td><code>df.describe()</code></td><td>Kennzahlen der Zahlenspalten (Anzahl, Mittelwert, Minimum, Maximum …)</td></tr></tbody>
+      </table>
+    </div>
+<pre><code class="language-python">print(customers.head(3))</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">   CustomerID                        CustomerName     ContactName                        Address  \
+0           1                 Alfreds Futterkiste    Maria Anders                  Obere Str. 57   
+1           2  Ana Trujillo Emparedados y helados    Ana Trujillo  Avda. de la Constitución 2222   
+2           3             Antonio Moreno Taquería  Antonio Moreno                 Mataderos 2312   
+
+          City PostalCode  Country  
+0       Berlin      12209  Germany  
+1  México D.F.      05021   Mexico  
+2  México D.F.      05023   Mexico  </pre>
+<pre><code class="language-python">print(customers.shape)</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">(91, 7)</pre>
+<pre><code class="language-python">produkte = pd.read_sql_query(&quot;SELECT * FROM products&quot;, db)
+print(produkte[&quot;Price&quot;].describe())</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">count     77.000000
+mean      28.866364
+std       33.815111
+min        2.500000
+25%       13.250000
+50%       19.500000
+75%       33.250000
+max      263.500000
+Name: Price, dtype: float64</pre>
+    <p>Textspalten haben in pandas 2 den Datentyp <code>object</code>, ganze Zahlen <code>int64</code> und Kommazahlen <code>float64</code>. Fehlende Werte werden als <code>NaN</code> („not a number“) dargestellt.</p>
+
+    <!-- 4 -->
+    <h2 id="filtern">4. Spalten auswählen und Zeilen filtern</h2>
+    <p>Eine Spalte wird mit ihrem Namen in eckigen Klammern ausgewählt. Mehrere Spalten werden als Liste angegeben, daher die doppelten Klammern:</p>
+<pre><code class="language-python">print(customers[[&quot;CustomerName&quot;, &quot;Country&quot;]].head(3))</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">                         CustomerName  Country
+0                 Alfreds Futterkiste  Germany
+1  Ana Trujillo Emparedados y helados   Mexico
+2             Antonio Moreno Taquería   Mexico</pre>
+    <p>Zum <strong>Filtern</strong> wird eine Bedingung formuliert. Sie liefert für jede Zeile <code>True</code> oder <code>False</code>:</p>
+<pre><code class="language-python">bedingung = customers[&quot;Country&quot;] == &quot;Austria&quot;
+print(bedingung.head(5))</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">0    False
+1    False
+2    False
+3    False
+4    False
+Name: Country, dtype: bool</pre>
+    <p>In eckigen Klammern bleiben nur die Zeilen mit <code>True</code>, hier die Kunden aus Österreich. Das entspricht <code>WHERE</code> in SQL:</p>
+<pre><code class="language-python">print(customers[bedingung][[&quot;CustomerName&quot;, &quot;City&quot;]])</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">        CustomerName      City
+19      Ernst Handel      Graz
+58  Piccolo und mehr  Salzburg</pre>
+    <p>Meist steht die Bedingung direkt in den eckigen Klammern, ohne eigene Variable: <code>customers[customers["Country"] == "Austria"]</code>.</p>
+    <p>Mehrere Bedingungen werden mit <code>&amp;</code> (und) oder <code>|</code> (oder) verbunden, jede in runden Klammern. Hier Kunden aus Berlin in Deutschland:</p>
+<pre><code class="language-python">berlin = customers[(customers[&quot;Country&quot;] == &quot;Germany&quot;)
+                   &amp; (customers[&quot;City&quot;] == &quot;Berlin&quot;)]
+print(berlin[[&quot;CustomerName&quot;, &quot;City&quot;]])</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">          CustomerName    City
+0  Alfreds Futterkiste  Berlin</pre>
+    <p><code>df["spalte"].isin()</code> prüft, ob ein Wert in einer Liste vorkommt, wie <code>IN</code> in SQL, und ersetzt damit mehrere Vergleiche mit <code>|</code>:</p>
+<pre><code class="language-python">laender = [&quot;Austria&quot;, &quot;Switzerland&quot;]
+print(customers[customers[&quot;Country&quot;].isin(laender)][[&quot;CustomerName&quot;, &quot;Country&quot;]])</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">          CustomerName      Country
+13   Chop-suey Chinese  Switzerland
+19        Ernst Handel      Austria
+58    Piccolo und mehr      Austria
+67  Richter Supermarkt  Switzerland</pre>
+    <p><code>df["spalte"].str.contains()</code> sucht einen Text innerhalb der Werte, wie <code>LIKE</code> in SQL. Groß- und Kleinschreibung werden unterschieden:</p>
+<pre><code class="language-python">markt = customers[customers[&quot;CustomerName&quot;].str.contains(&quot;Market&quot;)]
+print(markt[&quot;CustomerName&quot;].tolist())</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">[&#x27;Bottom-Dollar Marketse&#x27;, &#x27;Great Lakes Food Market&#x27;, &#x27;Save-a-lot Markets&#x27;, &#x27;White Clover Markets&#x27;]</pre>
+    <p>Zusammengefasst:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>SQL</th><th>pandas</th></tr></thead>
+        <tbody><tr><td><code>WHERE Country = &#x27;Austria&#x27;</code></td><td><code>customers[customers[&quot;Country&quot;] == &quot;Austria&quot;]</code></td></tr><tr><td><code>AND</code></td><td><code>&amp;</code>, jede Bedingung in runden Klammern</td></tr><tr><td><code>OR</code></td><td><code>|</code>, jede Bedingung in runden Klammern</td></tr><tr><td><code>IN (&#x27;Austria&#x27;, &#x27;Switzerland&#x27;)</code></td><td><code>customers[&quot;Country&quot;].isin([&quot;Austria&quot;, &quot;Switzerland&quot;])</code></td></tr><tr><td><code>LIKE &#x27;%Market%&#x27;</code></td><td><code>customers[&quot;CustomerName&quot;].str.contains(&quot;Market&quot;)</code></td></tr></tbody>
+      </table>
+    </div>
+    <div class="box">
+      <span class="box-title">Achtung</span>
+      <p>In Bedingungen für pandas stehen <code>&amp;</code> und <code>|</code> anstelle von <code>and</code> und <code>or</code>, und jede Teilbedingung steht in runden Klammern. Andernfalls meldet Python <code>ValueError: The truth value of a Series is ambiguous</code>.</p>
+    </div>
+
+    <!-- 5 -->
+    <h2 id="spalten">5. Sortieren und neue Spalten</h2>
+    <p><code>df.sort_values()</code> sortiert nach einer Spalte, mit <code>ascending=False</code> absteigend; <code>df.head(n)</code> begrenzt auf die ersten n Zeilen. <code>df.nlargest()</code> und <code>df.nsmallest()</code> verbinden beides.</p>
+<pre><code class="language-python">teuerste = produkte.sort_values(&quot;Price&quot;, ascending=False).head(3)
+print(teuerste[[&quot;ProductName&quot;, &quot;Price&quot;]])</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">                ProductName   Price
+37            Côte de Blaye  263.50
+28  Thüringer Rostbratwurst  123.79
+8           Mishi Kobe Niku   97.00</pre>
+    <p>Dasselbe in kurz, hier für die drei günstigsten Produkte:</p>
+<pre><code class="language-python">print(produkte.nsmallest(3, &quot;Price&quot;)[[&quot;ProductName&quot;, &quot;Price&quot;]])</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">           ProductName  Price
+32             Geitost    2.5
+23  Guaraná Fantástica    4.5
+12               Konbu    6.0</pre>
+    <p>Eine <strong>neue Spalte</strong> entsteht durch Zuweisung. Die Rechnung wird für alle Zeilen auf einmal ausgeführt:</p>
+<pre><code class="language-python">produkte[&quot;Brutto&quot;] = produkte[&quot;Price&quot;] * 1.2
+kampagnen[&quot;rate&quot;] = kampagnen[&quot;conversions&quot;] / kampagnen[&quot;kontakte&quot;]
+print(kampagnen)</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">  kampagne   geraet  kontakte  conversions  rate
+0        A  Desktop       600           90  0.15
+1        A   Mobile      2400          120  0.05
+2        B  Desktop      2000          280  0.14
+3        B   Mobile       500           20  0.04</pre>
+    <p>Mit <code>df["spalte"].apply()</code> wird eine <strong>eigene Funktion</strong> aus Kapitel 3 auf jeden Wert einer Spalte angewendet. Die Funktion wird dabei ohne Klammern übergeben:</p>
+<pre><code class="language-python">def preisklasse(preis):
+    if preis &gt;= 50:
+        return &quot;hoch&quot;
+    elif preis &gt;= 20:
+        return &quot;mittel&quot;
+    else:
+        return &quot;niedrig&quot;
+
+produkte[&quot;Klasse&quot;] = produkte[&quot;Price&quot;].apply(preisklasse)
+print(produkte[[&quot;ProductName&quot;, &quot;Price&quot;, &quot;Klasse&quot;]].head(4))</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">                    ProductName  Price   Klasse
+0                         Chais   18.0  niedrig
+1                         Chang   19.0  niedrig
+2                 Aniseed Syrup   10.0  niedrig
+3  Chef Anton&#x27;s Cajun Seasoning   22.0   mittel</pre>
+
+    <!-- 6 -->
+    <h2 id="gruppieren">6. Gruppieren und aggregieren</h2>
+    <p><code>df.groupby()</code> entspricht <code>GROUP BY</code> in SQL: Die Zeilen werden nach den Werten einer Spalte in Gruppen eingeteilt, für jede Gruppe entsteht eine Zeile im Ergebnis. Zum bloßen Zählen gibt es die Kurzform <code>df["spalte"].value_counts()</code>.</p>
+<pre><code class="language-python">print(customers[&quot;Country&quot;].value_counts().head(4))</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">Country
+USA        13
+Germany    11
+France     11
+Brazil      9
+Name: count, dtype: int64</pre>
+<pre><code class="language-python">print(produkte.groupby(&quot;CategoryID&quot;)[&quot;Price&quot;].mean().round(2))</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">CategoryID
+1    37.98
+2    23.06
+3    25.16
+4    28.73
+5    20.25
+6    54.01
+7    32.37
+8    20.68
+Name: Price, dtype: float64</pre>
+    <p><code>.agg()</code>, an <code>df.groupby()</code> angehängt, berechnet mehrere Kennzahlen auf einmal. Das Ergebnis hat die Gruppen als Index; <code>.reset_index()</code> macht daraus wieder eine gewöhnliche Spalte, was etwa für Diagramme in Kapitel 5 nötig ist.</p>
+<pre><code class="language-python">kennzahlen = produkte.groupby(&quot;CategoryID&quot;)[&quot;Price&quot;].agg([&quot;mean&quot;, &quot;max&quot;])
+print(kennzahlen.round(2).head(3))</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">             mean    max
+CategoryID              
+1           37.98  263.5
+2           23.06   43.9
+3           25.16   81.0</pre>
+    <p>Mit <code>.reset_index()</code> wird das Land zur Spalte, die Anzahl erhält den Namen <code>Kunden</code>:</p>
+<pre><code class="language-python">anzahl = customers.groupby(&quot;Country&quot;).size().reset_index(name=&quot;Kunden&quot;)
+print(anzahl.sort_values(&quot;Kunden&quot;, ascending=False).head(3))</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">    Country  Kunden
+19      USA      13
+8   Germany      11
+7    France      11</pre>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>SQL</th><th>pandas</th></tr></thead>
+        <tbody><tr><td><code>SELECT Country, COUNT(*) … GROUP BY Country</code></td><td><code>customers.groupby(&quot;Country&quot;).size()</code></td></tr><tr><td><code>SELECT CategoryID, AVG(Price) … GROUP BY CategoryID</code></td><td><code>produkte.groupby(&quot;CategoryID&quot;)[&quot;Price&quot;].mean()</code></td></tr><tr><td><code>GROUP BY Country, City</code></td><td><code>customers.groupby([&quot;Country&quot;, &quot;City&quot;])</code></td></tr></tbody>
+      </table>
+    </div>
+
+    <!-- 7 -->
+    <h2 id="verbinden">7. Tabellen verbinden</h2>
+    <p><code>df.merge()</code> verknüpft zwei Tabellen über eine gemeinsame Spalte, wie <code>JOIN</code> in SQL. Ohne weitere Angabe bleiben nur Zeilen, die in beiden Tabellen einen Partner haben.</p>
+<pre><code class="language-python">kategorien = pd.read_sql_query(&quot;SELECT * FROM categories&quot;, db)
+mit_kategorie = produkte.merge(kategorien, on=&quot;CategoryID&quot;)
+print(mit_kategorie[[&quot;ProductName&quot;, &quot;CategoryName&quot;]].head(3))</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">     ProductName CategoryName
+0          Chais    Beverages
+1          Chang    Beverages
+2  Aniseed Syrup   Condiments</pre>
+    <p>Mit <code>how="left"</code> bleiben alle Zeilen der linken Tabelle erhalten, wie bei <code>LEFT JOIN</code>. Zeilen ohne Partner erhalten <code>NaN</code> und lassen sich mit <code>df["spalte"].isna()</code> finden:</p>
+<pre><code class="language-python">bestellungen = pd.read_sql_query(&quot;SELECT * FROM orders&quot;, db)
+mit_bestellung = customers.merge(bestellungen, on=&quot;CustomerID&quot;, how=&quot;left&quot;)
+ohne = mit_bestellung[mit_bestellung[&quot;OrderID&quot;].isna()]
+print(len(ohne), &quot;Kunden ohne Bestellung&quot;)</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">17 Kunden ohne Bestellung</pre>
+    <p>Ein typischer Ablauf verbindet mehrere Tabellen und gruppiert danach, etwa für den Umsatz pro Kategorie:</p>
+<pre><code class="language-python">positionen = pd.read_sql_query(&quot;SELECT * FROM order_details&quot;, db)
+positionen = positionen.merge(produkte, on=&quot;ProductID&quot;)
+positionen = positionen.merge(kategorien, on=&quot;CategoryID&quot;)
+positionen[&quot;umsatz&quot;] = positionen[&quot;Quantity&quot;] * positionen[&quot;Price&quot;]
+umsatz = positionen.groupby(&quot;CategoryName&quot;)[&quot;umsatz&quot;].sum()
+print(umsatz.sort_values(ascending=False).head(3))</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">CategoryName
+Beverages         99464.50
+Dairy Products    69921.00
+Confections       54909.16
+Name: umsatz, dtype: float64</pre>
+
+    <!-- 8 -->
+    <h2 id="aufbereiten">8. Daten aufbereiten</h2>
+    <p>Daten aus Formularen, Exporten oder Tabellen verschiedener Personen sind selten sauber. Die Datei <code>newsletter-anmeldungen.csv</code> enthält fiktive Anmeldungen aus einem Webformular ohne Prüfung. Sie zeigt typische Probleme: Leerzeichen und uneinheitliche Schreibweisen, fehlende Werte, doppelte Anmeldungen, ein Datum als Text und Tippfehler beim Alter.</p>
+<pre><code class="language-python">anmeldungen = pd.read_csv(DATEN + &quot;newsletter-anmeldungen.csv&quot;)
+print(anmeldungen.head(6))</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">                      email vorname         land anmeldedatum        quelle  alter
+0   anna.berger@example.com    Anna      Austria   02.09.2026       Website   34.0
+1     ben.huber@example.com     Ben      Germany   03.09.2026         Messe   41.0
+2  clara.wagner@example.com   Clara     austria    05.09.2026   Gewinnspiel   27.0
+3   david.moser@example.com   David  Switzerland   08.09.2026       Website   52.0
+4    Emma.Bauer@example.com    Emma      AUSTRIA   09.09.2026  Social Media   23.0
+5  felix.gruber@example.com   Felix      germany   12.09.2026       website    NaN</pre>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Problem</th><th>erkennen</th><th>beheben</th></tr></thead>
+        <tbody><tr><td>fehlende Werte</td><td><code>df.isna().sum()</code></td><td><code>df.dropna(subset=[…])</code>, <code>df[&quot;spalte&quot;].fillna(…)</code></td></tr><tr><td>Leerzeichen, Schreibweise</td><td><code>df[&quot;spalte&quot;].unique()</code></td><td><code>df[&quot;spalte&quot;].str.strip()</code>, <code>.str.lower()</code>, <code>.str.title()</code></td></tr><tr><td>Duplikate</td><td><code>df.duplicated(subset=[…]).sum()</code></td><td><code>df.drop_duplicates(subset=[…])</code></td></tr><tr><td>Datum als Text</td><td><code>df.dtypes</code></td><td><code>pd.to_datetime(…, format=&quot;%d.%m.%Y&quot;)</code></td></tr><tr><td>unplausible Werte</td><td><code>df.describe()</code></td><td>filtern</td></tr></tbody>
+      </table>
+    </div>
+    <p>Welche Parameter eine Funktion hat und wie sie wirkt, steht in der <a href="https://pandas.pydata.org/docs/reference/index.html" target="_blank" rel="noopener">pandas-Dokumentation</a> unter „API reference“: links die Liste aller Funktionen, je Funktion der Aufruf mit Standardwerten, die Erklärung jedes Parameters und Beispiele. In Colab zeigt ein <code>?</code> nach dem Namen dieselbe Hilfe direkt im Notebook an, etwa <code>anmeldungen.drop_duplicates?</code>.</p>
+    <h3>8.1. Probleme erkennen</h3>
+<pre><code class="language-python">print(anmeldungen.isna().sum())</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">email           2
+vorname         0
+land            2
+anmeldedatum    0
+quelle          0
+alter           3
+dtype: int64</pre>
+<pre><code class="language-python">print(anmeldungen[&quot;land&quot;].unique())</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">[&#x27;Austria&#x27; &#x27;Germany&#x27; &#x27; austria &#x27; &#x27;Switzerland&#x27; &#x27;AUSTRIA&#x27; &#x27;germany&#x27; nan
+ &#x27;austria&#x27; &#x27;Switzerland &#x27; &#x27;switzerland&#x27; &#x27;Germany &#x27;]</pre>
+    <p>Die Ausgaben zeigen fehlende E-Mail-Adressen, Länder und Altersangaben sowie mehrere Schreibweisen desselben Landes. Für pandas sind <code>"Austria"</code>, <code>" austria "</code> und <code>"AUSTRIA"</code> drei verschiedene Werte.</p>
+    <h3>8.2. Schritt für Schritt bereinigen</h3>
+    <p>Die Bereinigung arbeitet mit einer Kopie, damit das Original erhalten bleibt. Die Reihenfolge ist von Bedeutung: Duplikate lassen sich erst zuverlässig finden, wenn die E-Mail-Adressen vereinheitlicht sind.</p>
+<pre><code class="language-python">sauber = anmeldungen.copy()
+# Land vereinheitlichen, Zeilen ohne E-Mail entfernen
+sauber[&quot;land&quot;] = sauber[&quot;land&quot;].str.strip().str.title()
+sauber = sauber.dropna(subset=[&quot;email&quot;])
+# E-Mail vereinheitlichen, dann doppelte Anmeldungen entfernen
+sauber[&quot;email&quot;] = sauber[&quot;email&quot;].str.strip().str.lower()
+sauber = sauber.drop_duplicates(subset=[&quot;email&quot;])
+# fehlendes Land ersetzen, Text in Datum umwandeln
+sauber[&quot;land&quot;] = sauber[&quot;land&quot;].fillna(&quot;unbekannt&quot;)
+datum = sauber[&quot;anmeldedatum&quot;]
+sauber[&quot;anmeldedatum&quot;] = pd.to_datetime(datum, format=&quot;%d.%m.%Y&quot;)
+
+print(len(anmeldungen), &quot;Zeilen vorher,&quot;, len(sauber), &quot;nachher&quot;)</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">38 Zeilen vorher, 32 nachher</pre>
+    <p>Die Länder nach der Bereinigung:</p>
+<pre><code class="language-python">print(sauber[&quot;land&quot;].value_counts())</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">land
+Austria        14
+Germany        10
+Switzerland     6
+unbekannt       2
+Name: count, dtype: int64</pre>
+    <p>Nach der Umwandlung in ein Datum stehen Bestandteile wie Jahr, Monat oder Wochentag über <code>df["spalte"].dt</code> zur Verfügung, etwa für die Anmeldungen pro Monat:</p>
+<pre><code class="language-python">print(sauber.groupby(sauber[&quot;anmeldedatum&quot;].dt.month).size())</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">anmeldedatum
+9     10
+10    10
+11    12
+dtype: int64</pre>
+    <h3>8.3. Unplausible Werte</h3>
+    <p><code>sauber["alter"].describe()</code> zeigt einen Mindestwert von 0 und einen Höchstwert von 230. Für den Durchschnitt werden nur plausible Werte herangezogen; fehlende Werte lässt <code>df["spalte"].mean()</code> automatisch weg.</p>
+<pre><code class="language-python">print(sauber[&quot;alter&quot;].describe().round(1))</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">count     30.0
+mean      42.1
+std       37.8
+min        0.0
+25%       27.2
+50%       35.0
+75%       45.8
+max      230.0
+Name: alter, dtype: float64</pre>
+    <p>Der Durchschnitt nur über die plausiblen Werte von 14 bis 100 Jahren:</p>
+<pre><code class="language-python">plausibel = sauber[(sauber[&quot;alter&quot;] &gt;= 14) &amp; (sauber[&quot;alter&quot;] &lt;= 100)]
+print(round(plausibel[&quot;alter&quot;].mean(), 1))</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">36.9</pre>
+    <div class="box">
+      <span class="box-title">Festhalten, was bereinigt wurde</span>
+      <p>Jede Bereinigung ist eine Entscheidung: Wer ohne E-Mail-Adresse entfernt wird, fehlt in der Auswertung; ein ersetztes Land ist eine Annahme. Diese Entscheidungen gehören dokumentiert, im Notebook am einfachsten als Kommentar oder Textzelle direkt beim Code.</p>
+    </div>
+
+    <!-- 9 -->
+    <h2 id="praxis">9. Praxisbeispiel: Kampagne A oder B?</h2>
+    <p>In der Einleitung der Lehrveranstaltung wurde behauptet, dass Kampagne B insgesamt besser abschneidet, Kampagne A aber auf jedem einzelnen Gerät. Mit pandas lässt sich das in wenigen Zeilen nachrechnen.</p>
+<pre><code class="language-python">gesamt = kampagnen.groupby(&quot;kampagne&quot;)[[&quot;kontakte&quot;, &quot;conversions&quot;]].sum()
+gesamt[&quot;rate&quot;] = gesamt[&quot;conversions&quot;] / gesamt[&quot;kontakte&quot;]
+print(gesamt)</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">          kontakte  conversions  rate
+kampagne                             
+A             3000          210  0.07
+B             2500          300  0.12</pre>
+<pre><code class="language-python">je_geraet = kampagnen.sort_values([&quot;geraet&quot;, &quot;kampagne&quot;])
+print(je_geraet[[&quot;geraet&quot;, &quot;kampagne&quot;, &quot;rate&quot;]])</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">    geraet kampagne  rate
+0  Desktop        A  0.15
+2  Desktop        B  0.14
+1   Mobile        A  0.05
+3   Mobile        B  0.04</pre>
+    <p>Insgesamt liegt B mit 12 % vor A mit 7 %, auf Desktop (15 % gegen 14 %) und auf Mobile (5 % gegen 4 %) liegt jedoch A vorne. Der Grund: Kampagne A erreichte die meisten Kontakte auf Mobile, wo alle Raten niedrig sind. Dieses <strong>Simpson-Paradoxon</strong> zeigt, warum Kennzahlen nach relevanten Gruppen aufgeteilt werden sollten, bevor eine Entscheidung fällt.</p>
+
+    <!-- 10 -->
+    <h2 id="vergleich">10. SQL und pandas im Vergleich</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Aufgabe</th><th>SQL</th><th>pandas</th></tr></thead>
+        <tbody><tr><td>Spalten auswählen</td><td><code>SELECT a, b FROM t</code></td><td><code>t[[&quot;a&quot;, &quot;b&quot;]]</code></td></tr><tr><td>Zeilen filtern</td><td><code>WHERE a &gt; 5</code></td><td><code>t[t[&quot;a&quot;] &gt; 5]</code></td></tr><tr><td>sortieren</td><td><code>ORDER BY a DESC</code></td><td><code>t.sort_values(&quot;a&quot;, ascending=False)</code></td></tr><tr><td>begrenzen</td><td><code>LIMIT 5</code></td><td><code>t.head(5)</code></td></tr><tr><td>berechnete Spalte</td><td><code>a * 1.2 AS b</code></td><td><code>t[&quot;b&quot;] = t[&quot;a&quot;] * 1.2</code></td></tr><tr><td>gruppieren und zählen</td><td><code>SELECT a, COUNT(*) … GROUP BY a</code></td><td><code>t.groupby(&quot;a&quot;).size()</code></td></tr><tr><td>verbinden</td><td><code>JOIN u ON t.k = u.k</code></td><td><code>t.merge(u, on=&quot;k&quot;)</code></td></tr><tr><td>alle links behalten</td><td><code>LEFT JOIN</code></td><td><code>t.merge(u, on=&quot;k&quot;, how=&quot;left&quot;)</code></td></tr></tbody>
+      </table>
+    </div>
+    <p>SQL beschreibt das gewünschte Ergebnis in einer einzigen Abfrage, die Datenbank führt sie aus. pandas arbeitet Schritt für Schritt mit Zwischenergebnissen. Für große Datenmengen in einer Datenbank ist SQL meist der effizientere Weg; für Dateien, zum Bereinigen und für die Weiterverarbeitung in Python eignet sich pandas. In der Praxis werden beide kombiniert: Abfrage mit SQL, Aufbereitung mit pandas.</p>
+
+    <!-- 11 -->
+    <h2 id="typische-fehler">11. Typische Fehler</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fehler</th><th>Ursache und Lösung</th></tr></thead>
+        <tbody><tr><td><code>KeyError: &#x27;country&#x27;</code></td><td>Spaltenname falsch geschrieben; Groß-/Kleinschreibung beachten, <code>df.columns</code> zeigt die korrekten Namen.</td></tr><tr><td><code>ValueError: The truth value of a Series is ambiguous</code></td><td><code>and</code>/<code>or</code> statt <code>&amp;</code>/<code>|</code> oder fehlende Klammern um die Bedingungen.</td></tr><tr><td><code>SettingWithCopyWarning</code></td><td>Spalte in einer gefilterten Tabelle geändert; beim Filtern <code>df[bedingung].copy()</code> verwenden. (In pandas 3 entfällt die Warnung.)</td></tr><tr><td>Duplikate bleiben erhalten</td><td>Werte vor <code>df.drop_duplicates()</code> vereinheitlichen (Leerzeichen, Groß-/Kleinschreibung).</td></tr><tr><td>Gruppierung nach Monat schlägt fehl</td><td>Datum liegt als Text vor; zuerst mit <code>pd.to_datetime()</code> umwandeln.</td></tr><tr><td>zusätzliche Spalte „Unnamed: 0“ nach dem Laden</td><td>Datei wurde mit Index gespeichert; beim Speichern <code>index=False</code> angeben.</td></tr></tbody>
+      </table>
+    </div>
+
+    <!-- 12 -->
+    <h2 id="ausprobieren">12. Zum Ausprobieren</h2>
+    <p>Die folgenden Aufgaben lassen sich im <a href="https://colab.research.google.com/github/markusschanta/fhwien-dga-2026/blob/main/notebooks/4-pandas.ipynb" target="_blank" rel="noopener">Übungsnotebook</a> in einer neuen Codezelle bearbeiten, nachdem die Daten wie in Abschnitt 3 geladen wurden.</p>
+    <ol>
+      <li>Die Anzahl der Produkte pro Kategorie (<code>CategoryID</code>) ermitteln.</li>
+      <li>Die fünf teuersten Produkte mit Name und Preis ausgeben.</li>
+      <li>Alle Kunden aus Spanien (<code>"Spain"</code>) mit Name und Stadt ausgeben.</li>
+      <li>Mit <code>df.merge()</code> ermitteln, wie viele Produkte jeder Lieferant aus Japan anbietet (Tabelle <code>suppliers</code>).</li>
+      <li>In den Newsletter-Anmeldungen die Spalte <code>quelle</code> vereinheitlichen und die Anmeldungen pro Quelle zählen.</li>
+      <li>Eine Spalte <code>altersgruppe</code> mit einer eigenen Funktion anlegen: unter 30, 30 bis 49, ab 50.</li>
+    </ol>
+
+    <!-- 13 -->
+    <h2 id="begriffe">13. Begriffe</h2>
+    <dl class="glossary">
+      <dt>apply</dt><dd>Methode, die eine Funktion auf jeden Wert einer Spalte anwendet.</dd>
+      <dt>Aggregieren</dt><dd>Mehrere Werte zu einer Kennzahl zusammenfassen, etwa Summe, Mittelwert oder Anzahl.</dd>
+      <dt>CSV</dt><dd>Textdatei mit Werten, die durch Kommas getrennt sind; einfaches Austauschformat für Tabellen.</dd>
+      <dt>DataFrame</dt><dd>Tabelle in pandas mit benannten Spalten und einem Index.</dd>
+      <dt>Duplikat</dt><dd>Mehrfach vorhandener Datensatz, etwa dieselbe E-Mail-Adresse in zwei Anmeldungen.</dd>
+      <dt>groupby</dt><dd>Einteilung der Zeilen in Gruppen nach den Werten einer Spalte; entspricht <code>GROUP BY</code>.</dd>
+      <dt>Index</dt><dd>Zeilenbeschriftung eines DataFrames, standardmäßig fortlaufend ab 0.</dd>
+      <dt>merge</dt><dd>Verknüpfung zweier Tabellen über eine gemeinsame Spalte; entspricht <code>JOIN</code>.</dd>
+      <dt>NaN</dt><dd>Kennzeichnung eines fehlenden Werts („not a number“).</dd>
+      <dt>Series</dt><dd>Einzelne Spalte eines DataFrames mit Werten und Index.</dd>
+    </dl>
+    <h3>13.1. Weiterführend</h3>
+    <ul>
+      <li><a href="https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html" target="_blank" rel="noopener">pandas: Getting started tutorials</a>: offizielle Einführung mit anschaulichen Grafiken, auf Englisch</li>
+      <li><a href="https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sql.html" target="_blank" rel="noopener">pandas: Comparison with SQL</a>: SQL-Abfragen und ihre Entsprechung in pandas</li>
+      <li><a href="https://www.w3schools.com/python/pandas/" target="_blank" rel="noopener">W3Schools Pandas Tutorial</a>: knappe Erläuterungen mit Beispielen</li>
+    </ul>
+
+    <footer>
+      Skriptum zur Lehrveranstaltung Datengewinnung &amp; -aufbereitung, FH Wien der WKW, Wintersemester 2026/27 · Markus Schanta · <a href="../index.html">Zur Kursseite</a>
+    </footer>
+  </main>
+
+  <aside class="sidetoc" aria-label="Inhalt dieses Kapitels"></aside>
+  </div>
+
+  <script src="skriptum.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>hljs.highlightAll();</script>
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+email,vorname,land,anmeldedatum,quelle,alter
+anna.berger@example.com,Anna,Austria,02.09.2026,Website,34
+ben.huber@example.com,Ben,Germany,03.09.2026,Messe,41
+clara.wagner@example.com,Clara, austria ,05.09.2026,Gewinnspiel,27
+david.moser@example.com,David,Switzerland,08.09.2026,Website,52
+ Emma.Bauer@example.com,Emma,AUSTRIA,09.09.2026,Social Media,23
+felix.gruber@example.com,Felix,germany,12.09.2026,website,
+,Greta,Austria,15.09.2026,Messe,38
+hannah.koller@example.com,Hannah,Germany,18.09.2026,Social Media,29
+anna.berger@example.com,Anna,Austria,21.09.2026,Gewinnspiel,34
+ida.lang@example.com,Ida,,22.09.2026,Website,45
+jonas.fuchs@example.com,Jonas,Switzerland,25.09.2026,Messe,230
+klara.steiner@example.com,Klara,Austria,29.09.2026,Website,31
+leon.weber@example.com,Leon,Germany,01.10.2026,Gewinnspiel,19
+marie.hofer@example.com,Marie,austria,03.10.2026,Social Media,26
+noah.pichler@example.com,Noah,Austria,06.10.2026,Website,47
+BEN.HUBER@example.com ,Ben,Germany,07.10.2026,Website,41
+olivia.schmid@example.com,Olivia,Switzerland ,09.10.2026,Messe,36
+paul.winkler@example.com,Paul,Germany,13.10.2026,website,58
+,Quirin,Germany,14.10.2026,Gewinnspiel,
+rosa.eder@example.com,Rosa,Austria,16.10.2026,Social Media,22
+simon.mayr@example.com,Simon,AUSTRIA,20.10.2026,Messe,44
+theresa.brunner@example.com,Theresa,Germany,22.10.2026,Website,33
+clara.wagner@example.com,Clara,Austria,23.10.2026,Website,27
+ulrich.haas@example.com,Ulrich,switzerland,27.10.2026,Messe,61
+valerie.lechner@example.com,Valerie,Austria,29.10.2026,Gewinnspiel,25
+wolfgang.kern@example.com,Wolfgang,Germany,02.11.2026,Website,49
+xenia.wolf@example.com,Xenia,,04.11.2026,Social Media,30
+yusuf.aydin@example.com,Yusuf,Austria,06.11.2026,Website,37
+zoe.schwarz@example.com,Zoe,Germany ,10.11.2026,Gewinnspiel,24
+lena.koch@example.com,Lena,Austria,12.11.2026,Messe,0
+max.reiter@example.com,Max,Switzerland,16.11.2026,Website,43
+nina.horvath@example.com,Nina,austria,18.11.2026,Social Media,28
+oskar.lehner@example.com,Oskar,Germany,20.11.2026,website,52
+pia.binder@example.com,Pia,Austria,23.11.2026,Gewinnspiel,
+hannah.koller@example.com,Hannah,Germany,24.11.2026,Messe,29
+robert.stadler@example.com,Robert,Austria,26.11.2026,Website,46
+sara.vogel@example.com,Sara,Switzerland,27.11.2026,Social Media,31
+tobias.frank@example.com,Tobias,Germany,30.11.2026,Messe,39
