@@ -889,6 +889,9 @@ html.has-dga-header.dga-header-hidden .reveal {
 .reveal .logo-layout { display: flex; align-items: center; justify-content: center; gap: 2em; width: 120%; margin-left: -10%; }
 .reveal .logo-layout > ul { flex: 0 1 auto; margin: 0; }
 .reveal img.python-logo { flex: none; width: 4.6em; height: auto; margin: 0; }
+/* Druck/PDF: kein Überstand über den Folienrand (sonst werden die Aufzählungspunkte links abgeschnitten) */
+html.print-pdf .reveal .logo-layout { width: 100%; margin-left: 0; gap: 1.2em; }
+html.print-pdf .reveal .logo-layout > ul { font-size: 0.78em; }
 
 /* Teil 3: Variablenübersicht in Colab (Schema) */
 .reveal .var-panel {
