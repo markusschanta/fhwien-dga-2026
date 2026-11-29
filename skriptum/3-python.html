@@ -81,13 +81,24 @@
       <li>Bei unerwartetem Verhalten empfiehlt es sich, die Sitzung über <strong>Laufzeit, Sitzung neu starten</strong> zurückzusetzen und die Zellen in der Reihenfolge des Dokuments erneut auszuführen.</li>
     </ul>
     <p>Zu diesem Kapitel steht ein <a href="https://colab.research.google.com/github/markusschanta/fhwien-dga-2026/blob/main/notebooks/3-python.ipynb" target="_blank" rel="noopener">Übungsnotebook in Colab</a> zur Verfügung. Es folgt dem Aufbau dieses Skriptums und enthält Aufgaben mit Testzellen, die die Richtigkeit einer Lösung unmittelbar überprüfen, sowie die Lösungen in eingeklappten Zellen. Sämtliche Beispiele dieses Skriptums lassen sich in eine Codezelle übernehmen und ausführen.</p>
-    <p>Text nach dem Zeichen <code>#</code> ist ein <strong>Kommentar</strong>. Python ignoriert Kommentare; sie dienen ausschließlich der Erläuterung des Codes. Die Funktion <code>print()</code> gibt Werte aus:</p>
+    <p>Die Funktion <code>print()</code> gibt Werte aus. Text nach dem Zeichen <code>#</code> ist ein <strong>Kommentar</strong>, den Python ignoriert (siehe unten):</p>
 <pre><code class="language-python"># Das ist ein Kommentar
 print(&quot;Hallo, Colab!&quot;)
 print(3 + 4)</code></pre>
     <p class="result-caption">Ausgabe:</p>
 <pre class="output">Hallo, Colab!
 7</pre>
+    <p>In einem Notebook zeigt Colab außerdem den Wert der <strong>letzten Zeile</strong> einer Codezelle automatisch an, auch ohne <code>print()</code>. Werte weiter oben erscheinen ohne <code>print()</code> nicht, und ein Text in der letzten Zeile erscheint mit Anführungszeichen. Die Beispiele in diesem Skriptum verwenden durchgehend <code>print()</code>, damit jede Ausgabe eindeutig zugeordnet ist.</p>
+    <h3>3.1. Kommentare</h3>
+    <p>Kommentare richten sich an Menschen: an andere, die den Code lesen, und an einen selbst einige Wochen später. Was geschieht, zeigt der Code selbst; ein guter Kommentar erklärt, <strong>warum</strong> etwas geschieht, und hält Annahmen, Einheiten oder Quellen fest. Ein <code>#</code> am Zeilenanfang schaltet eine Zeile ab, ohne sie zu löschen (<strong>auskommentieren</strong>; in Colab für markierte Zeilen mit Strg + / bzw. Cmd + /).</p>
+<pre><code class="language-python"># Umsatz der Herbstkampagne, Preise in Euro
+preis = 20
+menge = 3        # Stück pro Bestellung
+# menge = 5      # auskommentiert: wird nicht ausgeführt
+print(preis * menge)</code></pre>
+    <p class="result-caption">Ausgabe:</p>
+<pre class="output">60</pre>
+    <p>In den Beispielen dieses Skriptums gibt ein Kommentar häufig das Ergebnis an, etwa <code>len("Graz")  # 4</code>.</p>
 
     <!-- 4 -->
     <h2 id="variablen">4. Variablen</h2>

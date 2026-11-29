@@ -166,6 +166,22 @@ umsatz = preis * menge
             </ul>
           </div>
         </section>
+        <section id="kommentare">
+          <h2>Kommentare</h2>
+          <pre><code class="python" data-trim data-noescape>
+# Umsatz der Herbstkampagne, Preise in Euro
+preis = 20
+menge = 3        # Stück pro Bestellung
+# menge = 5      # auskommentiert: wird nicht ausgeführt
+umsatz = preis * menge
+</code></pre>
+          <ul>
+            <li class="fragment">Text nach <code>#</code> ignoriert Python: eine Notiz für Menschen</li>
+            <li class="fragment">Gute Kommentare erklären das <strong>Warum</strong>:<br>Annahmen, Einheiten, Quellen</li>
+            <li class="fragment"><strong>Auskommentieren</strong>: Zeile abschalten, ohne sie zu löschen</li>
+            <li class="fragment">Oft zeigt ein Kommentar das Ergebnis:<br><code>len(&quot;Graz&quot;)&nbsp;&nbsp;#&nbsp;4</code></li>
+          </ul>
+        </section>
         <section id="datentypen">
           <h2>Datentypen</h2>
           <table class="compare">
@@ -207,6 +223,23 @@ print(&quot;Budget:&quot;, budget)    # mehrere Werte ausgeben
           <ul>
             <li class="fragment">Daten aus Formularen oder Dateien kommen oft als Text</li>
             <li class="fragment"><code>print()</code> gibt mehrere Werte durch Kommas getrennt aus</li>
+          </ul>
+        </section>
+        <section id="ausgabe">
+          <h2>Ausgabe im Notebook</h2>
+          <pre><code class="python" data-trim data-noescape>
+preis = 20
+menge = 3
+preis                            # keine Ausgabe
+print(&quot;Umsatz:&quot;, preis * menge)  # Ausgabe mit print()
+preis * menge                    # letzte Zeile: Ausgabe
+</code></pre>
+          <pre class="nb-output fragment">Umsatz: 60
+60</pre>
+          <ul>
+            <li class="fragment"><code>print()</code> gibt aus, egal an welcher Stelle der Zelle</li>
+            <li class="fragment">Die <strong>letzte Zeile</strong> erscheint auch ohne <code>print()</code></li>
+            <li class="fragment">So werden in Teil 4 Tabellen angezeigt</li>
           </ul>
         </section>
         <section id="nb-1">
