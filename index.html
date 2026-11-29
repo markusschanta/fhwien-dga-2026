@@ -394,6 +394,72 @@
     .syllabus li + li { margin-top: 4px; }
     .syllabus p { margin: 0; }
 
+    /* Literatur & Ressourcen: Gruppen nach Teilen, Piktogramm je Art */
+
+    .syllabus .lit-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 18px;
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .lit-legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+    .lit section + section { margin-top: 18px; }
+
+    .lit h3 {
+      margin: 0 0 6px;
+      color: var(--heading);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .syllabus .lit ul { list-style: none; padding: 0; }
+    .syllabus .lit li + li { margin-top: 8px; }
+
+    .lit li { display: flex; gap: 10px; align-items: flex-start; }
+    .lit li > div { line-height: 1.45; }
+
+    .lit .meta {
+      display: block;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.7;
+      white-space: nowrap;
+      vertical-align: 1px;
+    }
+
+    .ico {
+      flex: none;
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      background: var(--accent);
+      -webkit-mask: var(--i) center / contain no-repeat;
+      mask: var(--i) center / contain no-repeat;
+    }
+
+    .lit li > .ico { margin-top: 3px; }
+
+    .ico.buch { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 6.5C9.5 4.8 6 4.5 2.5 5.5v13c3.5-1 7-.7 9.5 1 2.5-1.7 6-2 9.5-1v-13c-3.5-1-7-.7-9.5 1z'/%3E%3Cpath d='M12 6.5v13'/%3E%3C/svg%3E"); }
+    .ico.kurs { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M2 9.5 12 4.5l10 5-10 5z'/%3E%3Cpath d='M6 11.5v4.5c3.5 2.7 8.5 2.7 12 0v-4.5'/%3E%3Cpath d='M22 9.5v5.5'/%3E%3C/svg%3E"); }
+    .ico.hilfsmittel { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M5.5 2.5H15l4.5 4.5v14.5h-14z'/%3E%3Cpath d='M15 2.5V7h4.5'/%3E%3Cpath d='M9 12h7M9 15.5h7M9 19h4'/%3E%3C/svg%3E"); }
+
+
     .pct {
       font-weight: 700;
       color: var(--accent);
@@ -493,14 +559,58 @@
 
         <dt>Literatur &amp; Ressourcen</dt>
         <dd>
-          <ul>
-            <li>Claus O. Wilke: <a href="https://clauswilke.com/dataviz/"><em>Fundamentals of Data Visualization</em></a> (Open Access)</li>
-            <li>Cole Nussbaumer Knaflic: <a href="https://www.storytellingwithdata.com/books"><em>Storytelling with Data</em></a> (Wiley 2015; deutsch: <em>Storytelling mit Daten</em>, Vahlen 2017)</li>
-            <li><a href="sql-editor/">SQL-Editor</a> mit der Beispieldatenbank zum Üben (Teil 2)</li>
-            <li><a href="https://www.w3schools.com/sql/">W3Schools SQL Tutorial</a></li>
-            <li><a href="https://pythontutor.com/">Python Tutor</a>: Python-Code Schritt für Schritt ausführen (Teil 3)</li>
-            <li><a href="https://altair-viz.github.io/">Altair-Dokumentation</a></li>
-          </ul>
+          <p class="lit-legend">
+            <span><span class="ico buch" aria-hidden="true"></span>Buch</span>
+            <span><span class="ico kurs" aria-hidden="true"></span>Online-Kurs</span>
+            <span><span class="ico hilfsmittel" aria-hidden="true"></span>Hilfsmittel</span>
+          </p>
+          <div class="lit">
+            <section>
+              <h3>Daten verstehen (Teil 1)</h3>
+              <ul>
+                <li><span class="ico buch" role="img" aria-label="Buch"></span><div><a href="https://www.penguin.co.uk/books/294857/the-art-of-statistics-by-spiegelhalter-david/9780241258767"><em>The Art of Statistics</em></a> <span class="tag">deutsch</span><span class="meta">David Spiegelhalter, Pelican 2019. Deutsch: <em>Die Kunst der Statistik</em>, Redline 2020. Statistik verständlich erklärt.</span></div></li>
+              </ul>
+            </section>
+            <section>
+              <h3>SQL (Teil 2)</h3>
+              <ul>
+                <li><span class="ico buch" role="img" aria-label="Buch"></span><div><a href="https://nostarch.com/practical-sql-2nd-edition"><em>Practical SQL</em></a>, 2.&nbsp;Auflage<span class="meta">Anthony DeBarros, No Starch Press 2022. Einstieg mit öffentlichen Datensätzen, in PostgreSQL.</span></div></li>
+                <li><span class="ico buch" role="img" aria-label="Buch"></span><div><a href="https://www.rheinwerk-verlag.de/einstieg-in-sql/"><em>Einstieg in SQL</em></a> <span class="tag">deutsch</span><span class="meta">Michael Laube, Rheinwerk 2024. Ohne Vorwissen, für das Selbststudium.</span></div></li>
+                <li><span class="ico kurs" role="img" aria-label="Online-Kurs"></span><div><a href="https://www.w3schools.com/sql/">W3Schools SQL Tutorial</a><span class="meta">Erklärungen und Beispiele zu allen Befehlen, mit Editor zum Ausprobieren.</span></div></li>
+                <li><span class="ico kurs" role="img" aria-label="Online-Kurs"></span><div><a href="https://sqlbolt.com/">SQLBolt</a><span class="meta">Interaktive Übungen, die Schritt für Schritt aufeinander aufbauen.</span></div></li>
+              </ul>
+            </section>
+            <section>
+              <h3>Python (Teil 3)</h3>
+              <ul>
+                <li><span class="ico buch" role="img" aria-label="Buch"></span><div><a href="https://allendowney.github.io/ThinkPython/"><em>Think Python</em></a>, 3.&nbsp;Auflage <span class="tag">frei online</span><span class="meta">Allen B. Downey, O'Reilly 2024. Ohne Vorkenntnisse, die Kapitel laufen als Notebooks in Colab.</span></div></li>
+                <li><span class="ico buch" role="img" aria-label="Buch"></span><div><a href="https://automatetheboringstuff.com/"><em>Automate the Boring Stuff with Python</em></a>, 3.&nbsp;Auflage <span class="tag">frei online</span><span class="meta">Al Sweigart, No Starch Press 2025. Büroarbeit automatisieren, etwa mit Excel, PDF und E-Mail.</span></div></li>
+                <li><span class="ico hilfsmittel" role="img" aria-label="Hilfsmittel"></span><div><a href="https://pythontutor.com/">Python Tutor</a><span class="meta">Führt Code Schritt für Schritt aus und zeigt dabei die Variablen.</span></div></li>
+              </ul>
+            </section>
+            <section>
+              <h3>pandas (Teil 4)</h3>
+              <ul>
+                <li><span class="ico buch" role="img" aria-label="Buch"></span><div><a href="https://wesmckinney.com/book/"><em>Python for Data Analysis</em></a>, 3.&nbsp;Auflage <span class="tag">frei online</span> <span class="tag">deutsch</span><span class="meta">Wes McKinney, O'Reilly 2022. Deutsch: <em>Datenanalyse mit Python</em>, dpunkt 2023. Vom Entwickler von pandas.</span></div></li>
+                <li><span class="ico hilfsmittel" role="img" aria-label="Hilfsmittel"></span><div>pandas-Dokumentation: <a href="https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html">Getting started tutorials</a> und <a href="https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_sql.html">Comparison with SQL</a><span class="meta">Offizielle Einführung mit Grafiken, dazu SQL-Abfragen und ihre Entsprechung in pandas.</span></div></li>
+              </ul>
+            </section>
+            <section>
+              <h3>Visualisierung (Teil 5)</h3>
+              <ul>
+                <li><span class="ico buch" role="img" aria-label="Buch"></span><div><a href="https://clauswilke.com/dataviz/"><em>Fundamentals of Data Visualization</em></a> <span class="tag">frei online</span><span class="meta">Claus O. Wilke, O'Reilly 2019. Grundregeln für gute Diagramme.</span></div></li>
+                <li><span class="ico buch" role="img" aria-label="Buch"></span><div><a href="https://www.storytellingwithdata.com/books"><em>Storytelling with Data</em></a> <span class="tag">deutsch</span><span class="meta">Cole Nussbaumer Knaflic, Wiley 2015. Deutsch: <em>Storytelling mit Daten</em>, Vahlen 2017. Vom Diagramm zur Aussage.</span></div></li>
+                <li><span class="ico hilfsmittel" role="img" aria-label="Hilfsmittel"></span><div><a href="https://github.com/Financial-Times/chart-doctor/tree/main/visual-vocabulary">Visual Vocabulary</a><span class="meta">Financial Times. Poster zur Diagrammwahl nach Aussage, etwa Zeitverlauf oder Rangfolge.</span></div></li>
+                <li><span class="ico hilfsmittel" role="img" aria-label="Hilfsmittel"></span><div><a href="https://altair-viz.github.io/">Altair-Dokumentation</a><span class="meta">Beispielgalerie und Erklärungen zu allen Diagrammarten.</span></div></li>
+              </ul>
+            </section>
+            <section>
+              <h3>Ausblick: Statistik und AI</h3>
+              <ul>
+                <li><span class="ico kurs" role="img" aria-label="Online-Kurs"></span><div><a href="https://www.elementsofai.at/">Elements of AI</a> <span class="tag">deutsch</span><span class="meta">Universität Helsinki und Universität Graz. Kostenlos, ohne Vorkenntnisse, mit Zertifikat.</span></div></li>
+              </ul>
+            </section>
+          </div>
         </dd>
       </dl>
     </section>
