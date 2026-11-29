@@ -49,7 +49,7 @@
             <li><span class="ab-nr">7</span>Fehlermeldungen<span class="ab-min">5</span></li>
             <li><span class="ab-nr">8</span>SQL aus Python<span class="ab-min">10</span></li>
           </ol>
-          <p class="ablauf-note">Je Abschnitt: kurze Erklärung, dann Aufgaben im Notebook<br>(Minuten = Zeit für die Aufgaben)</p>
+          <p class="ablauf-note">Je Abschnitt: kurze Erklärung, dann Aufgaben im Notebook (Minuten = Aufgabenzeit)</p>
         </section>
       </section>
 
@@ -92,10 +92,10 @@
           <div class="shot-layout">
             <img class="shot" data-src="assets/3-2-1-colab-notebook.png" alt="Notebook in Google Colab mit Menüleiste, Textzelle und Codezellen mit Ausgabe">
             <ul>
-              <li><strong>Textzellen</strong> und <strong>Codezellen</strong></li>
-              <li class="fragment"><strong>Shift + Enter</strong> führt eine Zelle aus, die Ausgabe steht darunter</li>
-              <li class="fragment">Die <strong>Reihenfolge der Ausführung</strong> zählt</li>
-              <li class="fragment">Läuft im Browser, ein Google-Konto genügt</li>
+              <li><strong>Text-</strong> und <strong>Codezellen</strong></li>
+              <li class="fragment"><strong>Shift + Enter</strong><br>führt eine Zelle aus</li>
+              <li class="fragment">Die <strong>Reihenfolge</strong><br><strong>der Ausführung</strong> zählt</li>
+              <li class="fragment">Im Browser,<br>mit Google-Konto</li>
             </ul>
           </div>
         </section>
@@ -103,10 +103,10 @@
           <h2>Notebook öffnen</h2>
           <div class="shot-layout">
             <ol>
-              <li>Kursseite, Teil 3: <strong>Notebook (Colab)</strong></li>
+              <li>Kursseite: <strong>Notebook (Colab)</strong></li>
               <li>Datei, <strong>Kopie in Drive speichern</strong></li>
-              <li>Vor den ersten Aufgaben: Zelle <strong>Tests vorbereiten</strong> ausführen</li>
-              <li>Lösungen: eingeklappte Zellen <strong>💡 Lösung</strong>, Doppelklick zeigt den Code</li>
+              <li>Vor den ersten Aufgaben:<br>Zelle <strong>Tests vorbereiten</strong> ausführen</li>
+              <li>Lösungen: eingeklappte Zellen<br><strong>💡 Lösung</strong> (Doppelklick)</li>
             </ol>
             <img class="shot shot-small" data-src="assets/3-2-2-colab-datei.png" alt="Menü Datei in Colab mit dem Eintrag Kopie in Drive speichern">
           </div>
@@ -122,9 +122,9 @@ menge = 3
 umsatz = preis * menge
 </code></pre>
           <ul>
-            <li class="fragment"><code>=</code> ist eine <strong>Zuweisung</strong>: rechts berechnen, links unter einem Namen speichern</li>
-            <li class="fragment">Namen aus Kleinbuchstaben, Ziffern und <code>_</code>, nicht mit einer Ziffer beginnen: <code>total_price</code></li>
-            <li class="fragment">Groß-/Kleinschreibung zählt: <code>umsatz</code> und <code>Umsatz</code> sind verschieden</li>
+            <li class="fragment"><code>=</code> ist eine <strong>Zuweisung</strong>:<br>rechts berechnen, links unter einem Namen speichern</li>
+            <li class="fragment">Namen aus Kleinbuchstaben, Ziffern und <code>_</code>,<br>nicht mit einer Ziffer beginnen: <code>total_price</code></li>
+            <li class="fragment">Groß-/Kleinschreibung zählt:<br><code>umsatz</code> und <code>Umsatz</code> sind verschieden</li>
           </ul>
         </section>
         <section data-state="no-header" id="reihenfolge">
@@ -139,7 +139,7 @@ umsatz = preis * menge
             </div>
           <p class="sv-legend-line"><span class="sv-legend new">neuer Wert</span><span class="sv-legend kept">bleibt erhalten</span></p>
           <ul>
-            <li class="fragment">Anweisungen laufen <strong>der Reihe nach</strong> und verändern den Zustand</li>
+            <li class="fragment">Anweisungen laufen <strong>der Reihe nach</strong><br>und verändern den Zustand</li>
             <li class="fragment"><code>umsatz</code> rechnet sich <strong>nicht</strong> von selbst neu (Schritt 4)</li>
           </ul>
         </section>
@@ -159,7 +159,7 @@ umsatz = preis * menge
               <p class="vp-note">Stand nach der Zelle aus „Reihenfolge der Anweisungen“</p>
             </div>
             <ul>
-              <li>Unten links: <strong>{ } Variablen</strong> öffnet die Übersicht</li>
+              <li>Unten links: <strong>{ } Variablen</strong><br>öffnet die Übersicht</li>
               <li class="fragment">Alle Variablen mit <strong>Name, Typ und aktuellem Wert</strong></li>
               <li class="fragment">Zeigt den Zustand nach den bisher ausgeführten Zellen</li>
               <li class="fragment">Hilft bei <code>NameError</code> und unerwarteten Ergebnissen</li>
@@ -206,7 +206,7 @@ print(&quot;Budget:&quot;, budget)    # mehrere Werte ausgeben
 </code></pre>
           <ul>
             <li class="fragment">Daten aus Formularen oder Dateien kommen oft als Text</li>
-            <li class="fragment"><code>print()</code> gibt mehrere Werte, durch Kommas getrennt, nebeneinander aus</li>
+            <li class="fragment"><code>print()</code> gibt mehrere Werte durch Kommas getrennt aus</li>
           </ul>
         </section>
         <section id="nb-1">
@@ -232,7 +232,7 @@ print(&quot;Budget:&quot;, budget)    # mehrere Werte ausgeben
           </table>
           <ul>
             <li class="fragment">Ergebnis eines Vergleichs: <code>True</code> oder <code>False</code></li>
-            <li class="fragment">In Python zählt die Groß-/Kleinschreibung: <code>&quot;Austria&quot; == &quot;austria&quot;</code> ist <code>False</code></li>
+            <li class="fragment">In Python zählt die Groß-/Kleinschreibung:<br><code>&quot;Austria&quot; == &quot;austria&quot;</code> ist <code>False</code></li>
           </ul>
         </section>
         <section id="nb-2">
@@ -338,8 +338,8 @@ else:
     rabatt = 0
 </code></pre>
           <ul>
-            <li class="fragment">Geprüft wird von oben nach unten, die erste zutreffende Bedingung gewinnt</li>
-            <li class="fragment"><strong>Doppelpunkt</strong> und <strong>Einrückung</strong> (4 Leerzeichen) gehören zur Syntax</li>
+            <li class="fragment">Geprüft wird von oben nach unten,<br>die erste zutreffende Bedingung gewinnt</li>
+            <li class="fragment"><strong>Doppelpunkt</strong> und <strong>Einrückung</strong> (4 Leerzeichen) sind Pflicht</li>
           </ul>
         </section>
         <section data-state="no-header" id="verzweigungen-ablauf">
@@ -442,8 +442,8 @@ Expected result: 120.0
 Actual result: 120.0
 ✅ OK! (actual result == expected result)</pre>
           <ul>
-            <li class="fragment">Eingabe, erwartetes und tatsächliches Ergebnis vergleichen</li>
-            <li class="fragment">Mehrere Testfälle, auch Grenzfälle wie 0 oder eine leere Liste</li>
+            <li class="fragment">Erwartetes mit tatsächlichem Ergebnis vergleichen</li>
+            <li class="fragment">Mehrere Testfälle, auch Grenzfälle (0, leere Liste)</li>
           </ul>
         </section>
         <section data-state="no-header" id="alles-zusammen">
@@ -540,10 +540,10 @@ Actual result: 120.0
           <div class="shot-layout">
             <img class="shot" data-src="assets/3-3-pythontutor.png" alt="Python Tutor mit dem Beispiel Alles zusammen beim Schritt return 0.05: Code links, Variablen und Funktion rechts">
             <ul>
-              <li><a href="https://pythontutor.com/" target="_blank" rel="noopener">pythontutor.com</a>: Code einfügen und Schritt für Schritt ausführen</li>
-              <li class="fragment">Zeigt Variablen, Funktionsaufrufe und Ausgabe wie die Folie davor</li>
-              <li class="fragment">Kostenlos im Browser, ohne Anmeldung</li>
-              <li class="fragment"><a href="https://pythontutor.com/visualize.html#code=def%20rabatt%28bestellwert%29%3A%0A%20%20%20%20if%20bestellwert%20%3E%3D%20200%3A%0A%20%20%20%20%20%20%20%20return%200.10%0A%20%20%20%20elif%20bestellwert%20%3E%3D%20100%3A%0A%20%20%20%20%20%20%20%20return%200.05%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20return%200%0A%0Abestellwerte%20%3D%20%5B120.5%2C%2089.9%2C%20230.0%5D%0Afor%20wert%20in%20bestellwerte%3A%0A%20%20%20%20endpreis%20%3D%20wert%20%2A%20%281%20-%20rabatt%28wert%29%29%0A%20%20%20%20print%28wert%2C%20%22nach%20Rabatt%3A%22%2C%20endpreis%29&amp;cumulative=false&amp;curInstr=0&amp;heapPrimitives=nevernest&amp;mode=display&amp;origin=opt-frontend.js&amp;py=311&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" target="_blank" rel="noopener">Beispiel „Alles zusammen“ öffnen</a></li>
+              <li>Code einfügen auf<br><a href="https://pythontutor.com/" target="_blank" rel="noopener">pythontutor.com</a></li>
+              <li class="fragment">Zeigt Variablen, Aufrufe<br>und Ausgabe</li>
+              <li class="fragment">Kostenlos,<br>ohne Anmeldung</li>
+              <li class="fragment"><a href="https://pythontutor.com/visualize.html#code=def%20rabatt%28bestellwert%29%3A%0A%20%20%20%20if%20bestellwert%20%3E%3D%20200%3A%0A%20%20%20%20%20%20%20%20return%200.10%0A%20%20%20%20elif%20bestellwert%20%3E%3D%20100%3A%0A%20%20%20%20%20%20%20%20return%200.05%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20return%200%0A%0Abestellwerte%20%3D%20%5B120.5%2C%2089.9%2C%20230.0%5D%0Afor%20wert%20in%20bestellwerte%3A%0A%20%20%20%20endpreis%20%3D%20wert%20%2A%20%281%20-%20rabatt%28wert%29%29%0A%20%20%20%20print%28wert%2C%20%22nach%20Rabatt%3A%22%2C%20endpreis%29&amp;cumulative=false&amp;curInstr=0&amp;heapPrimitives=nevernest&amp;mode=display&amp;origin=opt-frontend.js&amp;py=311&amp;rawInputLstJSON=%5B%5D&amp;textReferences=false" target="_blank" rel="noopener">Beispiel<br>„Alles&nbsp;zusammen“</a></li>
             </ul>
           </div>
         </section>
@@ -590,7 +590,7 @@ GROUP BY Country
 pd.read_sql_query(SQL, db)
 </code></pre>
           <ul>
-            <li class="fragment">Die Datenbank lädt eine vorbereitete Zelle (wie in der Gruppenübung)</li>
+            <li class="fragment">Eine vorbereitete Zelle lädt die Datenbank<br>(wie in der Gruppenübung)</li>
             <li class="fragment">Ergebnis: eine Tabelle (pandas DataFrame, mehr in Teil 4)</li>
           </ul>
         </section>
@@ -598,9 +598,9 @@ pd.read_sql_query(SQL, db)
           <h2>Unterschiede<br>zum SQL-Editor</h2>
           <ul>
             <li class="fragment">Tabellennamen klein: <code>customers</code>, <code>order_details</code></li>
-            <li class="fragment">Groß-/Kleinschreibung zählt: <code>&#x27;Austria&#x27;</code>, nicht <code>&#x27;austria&#x27;</code></li>
+            <li class="fragment">Groß-/Kleinschreibung zählt:<br><code>&#x27;Austria&#x27;</code>, nicht <code>&#x27;austria&#x27;</code></li>
             <li class="fragment">Nur <code>LIMIT</code>, kein <code>TOP</code></li>
-            <li class="fragment">Spalten weder im <code class="hljs-keyword">GROUP BY</code> noch aggregiert: <strong>kein Fehler</strong>, sondern ein beliebiger Wert</li>
+            <li class="fragment">Spalten weder im <code class="hljs-keyword">GROUP BY</code> noch aggregiert:<br><strong>kein Fehler</strong>, sondern ein beliebiger Wert</li>
           </ul>
         </section>
         <section id="nb-8">

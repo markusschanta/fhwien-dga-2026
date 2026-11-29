@@ -54,8 +54,8 @@
           <h2>Der Begriff „Datenbank“</h2>
           <p>bezeichnet</p>
           <ol>
-            <li class="fragment" data-fragment-index="1">eine strukturierte Sammlung von Daten (= Schema + Tabelleninhalte) und </li>
-            <li class="fragment" data-fragment-index="2">Mechanismen und Protokolle zur Verwaltung dieser Daten.</li>
+            <li class="fragment" data-fragment-index="1">eine strukturierte Sammlung von Daten<br>(= Schema + Tabelleninhalte) und </li>
+            <li class="fragment" data-fragment-index="2">Mechanismen zur Verwaltung dieser Daten.</li>
           </ol>
         </section>
         <section id="sql">
@@ -90,7 +90,7 @@
               ```
             * <!-- .element: class="fragment" --> <code class="hljs-keyword">SELECT</code> gibt an, welche Spalten ausgewählt werden 
             * <!-- .element: class="fragment" --> <code class="hljs-keyword">FROM</code> gibt an, aus welcher Tabelle die Daten stammen
-            * <!-- .element: class="fragment" --> Spalte <code>CustomerName</code> aus der Tabelle <code>Customers</code> auswählen:
+            * <!-- .element: class="fragment" --> Spalte <code>CustomerName</code> aus <code>Customers</code> auswählen:
               ```sql
               SELECT CustomerName
               FROM Customers
@@ -110,7 +110,7 @@
         <section id="select-1" data-markdown>
           <textarea data-template>
             ## <code class="hljs-keyword">SELECT</code> Beispiel 1
-            * Die Spalte <code>ContactName</code> aus der Tabelle <code>Customers</code> auswählen:
+            * Die Spalte <code>ContactName</code> aus <code>Customers</code> auswählen:
               ```sql
               SELECT ContactName
               FROM Customers
@@ -135,7 +135,7 @@
         <section id="where" data-markdown>
           <textarea data-template>
             ## Abfragen mit <code class="hljs-keyword">WHERE</code>-Bedingungen
-            * Grundlegende Struktur einer <code class="hljs-keyword">SELECT</code>-Abfrage <br> mit <code class="hljs-keyword">WHERE</code>-Filter:
+            * Struktur einer <code class="hljs-keyword">SELECT</code>-Abfrage mit <code class="hljs-keyword">WHERE</code>:
               ```sql
               SELECT spalte1, spalte2, ...
               FROM tabellenname
@@ -253,7 +253,7 @@
         <section id="and-or-beispiel" data-markdown>
           <textarea data-template>
             ## <code class="hljs-keyword">OR</code> Beispiel
-            * Alle <strong><u>Kunden</u></strong> aus <strong><u>Deutschland</u></strong> oder <strong><u>Österreich</u></strong> ausgeben:
+            * Alle <strong><u>Kunden</u></strong> aus <strong><u>Deutschland</u></strong><br>oder <strong><u>Österreich</u></strong> ausgeben:
               ```sql
               SELECT CustomerName, City, Country
               FROM Customers
@@ -310,7 +310,7 @@
           <ul>
             <li>Gruppeneinteilung in Moodle</li>
             <li>Folien auf der Kursseite (Link in Moodle)</li>
-            <li>Beispiele und Übungen im SQL-Editor wiederholen<br>(Link auf der Kursseite)</li>
+            <li>Beispiele und Übungen im SQL-Editor wiederholen</li>
             <li>Für Teil 3 (Python): Google-Konto erstellen</li>
           </ul>
         </section>
@@ -374,12 +374,12 @@
               ```
               <!-- .element: class="fragment" -->
             * <!-- .element: class="fragment" --> <code class="hljs-keyword">TOP</code> begrenzt die Anzahl der Zeilen im Ergebnis
-            * <!-- .element: class="fragment" --> In anderen Datenbanksystemen (z.&nbsp;B. MySQL, SQLite):<br><code class="hljs-keyword">LIMIT 5</code> am Ende der Abfrage
+            * <!-- .element: class="fragment" --> In MySQL und SQLite: <code class="hljs-keyword">LIMIT 5</code> am Ende der Abfrage
           </textarea>
         </section>
         <section data-state="no-header" id="order-by-uebung-1">
           <h2>Übung: <code class="hljs-keyword">ORDER BY</code> <span class="exercise-count">1/3</span></h2>
-          <p class="exercise-task"><strong><u>Name</u></strong> und <strong><u>Preis</u></strong> aller <strong><u>Produkte</u></strong> der <strong><u>Kategorie</u></strong> <strong><u>1</u></strong> ausgeben, die teuersten zuerst</p>
+          <p class="exercise-task"><strong><u>Name</u></strong> und <strong><u>Preis</u></strong> aller <strong><u>Produkte</u></strong> der <strong><u>Kategorie</u></strong> <strong><u>1</u></strong><br>ausgeben, die teuersten zuerst</p>
           <iframe class="sql-editor sql-editor-exercise" data-src="../sql-editor/index.html?er=0&amp;run=0&amp;q=--%20Aufgabe%201%3A%20Name%20und%20Preis%20aller%20Produkte%20der%20Kategorie%201%20ausgeben%2C%20die%20teuersten%20zuerst%0A%0A&amp;loesung=SELECT%20ProductName%2C%20Price%0AFROM%20Products%0AWHERE%20CategoryID%20%3D%201%0AORDER%20BY%20Price%20DESC" title="SQL-Editor für Aufgabe 1"></iframe>
           <p class="editor-print-hint">Interaktiver SQL-Editor auf der Kursseite:<br><span class="nowrap">markusschanta.github.io/fhwien-dga-2026/sql-editor/</span></p>
         </section>
@@ -391,7 +391,7 @@
         </section>
         <section data-state="no-header" id="order-by-uebung-3">
           <h2>Übung: <code class="hljs-keyword">ORDER BY</code> <span class="exercise-count">3/3</span></h2>
-          <p class="exercise-task"><strong><u>Name</u></strong>, <strong><u>Stadt</u></strong> und <strong><u>Land</u></strong> aller <strong><u>Kunden</u></strong> aus <strong><u>Deutschland</u></strong> und <strong><u>Österreich</u></strong> ausgeben, sortiert nach <strong><u>Land</u></strong> und innerhalb des Landes nach <strong><u>Stadt</u></strong></p>
+          <p class="exercise-task"><strong><u>Name</u></strong>, <strong><u>Stadt</u></strong> und <strong><u>Land</u></strong> aller <strong><u>Kunden</u></strong> aus <strong><u>Deutschland</u></strong><br>und <strong><u>Österreich</u></strong> ausgeben, sortiert nach <strong><u>Land</u></strong>, dann nach <strong><u>Stadt</u></strong></p>
           <iframe class="sql-editor sql-editor-exercise" data-src="../sql-editor/index.html?er=0&amp;run=0&amp;q=--%20Aufgabe%203%3A%20Name%2C%20Stadt%20und%20Land%20aller%20Kunden%20aus%20Deutschland%20und%20%C3%96sterreich%20ausgeben%2C%20sortiert%20nach%20Land%20und%20innerhalb%20des%20Landes%20nach%20Stadt%0A--%20Tipp%3A%20Mehrere%20Spalten%20in%20ORDER%20BY%20mit%20Komma%20trennen%0A%0A&amp;loesung=SELECT%20CustomerName%2C%20City%2C%20Country%0AFROM%20Customers%0AWHERE%20Country%20%3D%20%27Germany%27%20OR%20Country%20%3D%20%27Austria%27%0AORDER%20BY%20Country%2C%20City" title="SQL-Editor für Aufgabe 3"></iframe>
           <p class="editor-print-hint">Interaktiver SQL-Editor auf der Kursseite:<br><span class="nowrap">markusschanta.github.io/fhwien-dga-2026/sql-editor/</span></p>
         </section>
@@ -426,7 +426,7 @@
               ```
               <!-- .element: class="fragment" -->
             * <!-- .element: class="fragment" --> <em>Ergebnis: 21 Zeilen, jedes Land genau einmal</em>
-            * <!-- .element: class="fragment" --> Offene Frage: Wie viele Kunden pro Land? Dafür gibt es <code class="hljs-keyword">GROUP BY</code>.
+            * <!-- .element: class="fragment" --> Offene Frage: Wie viele Kunden pro Land?<br>Dafür gibt es <code class="hljs-keyword">GROUP BY</code>.
           </textarea>
         </section>
         <section id="distinct-2" data-markdown>
@@ -461,7 +461,7 @@
               <!-- .element: class="fragment" -->
             * <!-- .element: class="fragment" --> <em>Ergebnis: eine Zeile, eine Zahl: 91</em>
             * <!-- .element: class="fragment" --> Und wie viele <strong><u>Kunden</u></strong> pro <strong><u>Land</u></strong>?
-            * <!-- .element: class="fragment" --> <code class="hljs-keyword">GROUP BY</code> teilt die Zeilen in Gruppen und reduziert jede Gruppe auf <strong>genau eine Zeile</strong> mit der Kennzahl
+            * <!-- .element: class="fragment" --> <code class="hljs-keyword">GROUP BY</code> teilt die Zeilen in Gruppen<br>und reduziert jede Gruppe auf <strong>eine Zeile</strong>
           </textarea>
         </section>
         <section data-state="no-header" id="group-by-prinzip">
@@ -498,7 +498,7 @@
               ORDER BY Kunden DESC
               ```
               <!-- .element: class="fragment" -->
-            * <!-- .element: class="fragment" --> <em>Ergebnis: 21 Zeilen, z.&nbsp;B. USA 13, France 11, Germany 11, Brazil 9</em>
+            * <!-- .element: class="fragment" --> <em>Ergebnis: 21 Zeilen, z.&nbsp;B. USA 13, France 11, Germany 11</em>
           </textarea>
         </section>
         <section id="aggregatfunktionen" data-markdown>
@@ -526,13 +526,13 @@
               ```
               <!-- .element: class="fragment" -->
             * <!-- .element: class="fragment" --> <em>Ergebnis: 8 Zeilen, nur mit Kategorie-Nummern (1 bis 8)</em>
-            * <!-- .element: class="fragment" --> Die Namen stehen in der Tabelle <code>Categories</code>: dafür gibt es <code class="hljs-keyword">JOIN</code>
+            * <!-- .element: class="fragment" --> Die Namen stehen in <code>Categories</code>: dafür gibt es <code class="hljs-keyword">JOIN</code>
           </textarea>
         </section>
         <section id="group-by-regel" data-markdown>
           <textarea data-template>
             ## Häufiger Fehler
-            * <code class="hljs-keyword">GROUP BY</code> liefert <strong>eine Zeile pro Gruppe</strong>. Daher steht jede Spalte im <code class="hljs-keyword">SELECT</code> entweder im <code class="hljs-keyword">GROUP BY</code> oder in einer Aggregatfunktion
+            * <code class="hljs-keyword">GROUP BY</code> liefert <strong>eine Zeile pro Gruppe</strong>.<br>Daher steht jede Spalte im <code class="hljs-keyword">SELECT</code><br>entweder im <code class="hljs-keyword">GROUP BY</code> oder in einer Aggregatfunktion
             * <!-- .element: class="fragment" --> Fehlerhaft:
               ```sql
               SELECT Country, City, COUNT(*)
@@ -540,7 +540,7 @@
               GROUP BY Country
               ```
             * <!-- .element: class="fragment" --> Germany hat 11 Kunden in 11 Städten, aber nur <strong>eine</strong> Ergebniszeile: Welche Stadt soll dort stehen?
-            * <!-- .element: class="fragment" --> SQL Server meldet einen Fehler, ebenso der SQL-Editor.<br>Achtung: SQLite (z.&nbsp;B. in Colab) zeigt stattdessen irgendeine Stadt an.
+            * <!-- .element: class="fragment" --> SQL Server meldet einen Fehler, ebenso der SQL-Editor.<br>Achtung: SQLite (z.&nbsp;B. in Colab) zeigt irgendeine Stadt an.
           </textarea>
         </section>
         <section id="having" data-markdown>
@@ -578,7 +578,7 @@
         <section data-state="no-header" id="group-by-kampagnen" data-markdown>
           <textarea data-template>
             ## Zurück zu den Kampagnen
-            Die fiktiven Zahlen aus der Einführung als Tabelle <code>Kampagnen</code>:
+            Die fiktiven Zahlen aus der Intro als Tabelle <code>Kampagnen</code>:
 
             | Kampagne | Geraet | Kontakte | Conversions |
             |:--|:--|--:|--:|
@@ -623,8 +623,8 @@
             | B | Mobile | 4,0&nbsp;% |
             <!-- .element: class="fragment" -->
 
-            * <!-- .element: class="fragment" --> Mehrere Spalten im <code class="hljs-keyword">GROUP BY</code>: eine Gruppe pro Kombination
-            * <!-- .element: class="fragment" --> A ist in beiden Segmenten besser: Simpson-Paradoxon, mit einer Zeile SQL aufgedeckt
+            * <!-- .element: class="fragment" --> Mehrere Spalten im <code class="hljs-keyword">GROUP BY</code>:<br>eine Gruppe pro Kombination
+            * <!-- .element: class="fragment" --> A ist in beiden Segmenten besser:<br>Simpson-Paradoxon, mit einer Zeile SQL aufgedeckt
           </textarea>
         </section>
       </section>
@@ -691,7 +691,7 @@
                 ON p.CategoryID = c.CategoryID
               ```
               <!-- .element: class="fragment" -->
-            * <!-- .element: class="fragment" --> Der Alias steht direkt nach dem Tabellennamen und gilt nur in dieser Abfrage
+            * <!-- .element: class="fragment" --> Der Alias steht direkt nach dem Tabellennamen<br>und gilt nur in dieser Abfrage
           </textarea>
         </section>
         <section id="join-1" data-markdown>
@@ -736,7 +736,7 @@
               ORDER BY Durchschnittspreis DESC
               ```
               <!-- .element: class="fragment" -->
-            * <!-- .element: class="fragment" --> <em>Ergebnis: 8 Zeilen, Meat/Poultry (Kategorie 6) ist die teuerste (rund 54)</em>
+            * <!-- .element: class="fragment" --> <em>Ergebnis: 8 Zeilen, am teuersten Meat/Poultry (rund 54)</em>
           </textarea>
         </section>
         <section data-state="no-header" id="join-arten">
@@ -760,7 +760,7 @@
               ```
               <!-- .element: class="fragment" -->
             * <!-- .element: class="fragment" --> <code class="hljs-keyword">IS NULL</code>: das Feld ist leer (hier: kein Partner in <code>Orders</code>).<br>Ein Vergleich mit <code>= NULL</code> funktioniert nicht.
-            * <!-- .element: class="fragment" --> <em>Ergebnis: 17 Kunden, z.&nbsp;B. Alfreds Futterkiste und Blauer See Delikatessen</em>
+            * <!-- .element: class="fragment" --> <em>Ergebnis: 17 Kunden, z.&nbsp;B. Alfreds Futterkiste</em>
           </textarea>
         </section>
         <section data-state="no-header" id="join-5" data-markdown>
@@ -789,13 +789,13 @@
         </section>
         <section data-state="no-header" id="join-uebung-1">
           <h2>Übung: <code class="hljs-keyword">JOIN</code> <span class="exercise-count">1/3</span></h2>
-          <p class="exercise-task">Die Anzahl der <strong><u>Bestellungen</u></strong> pro <strong><u>Versanddienstleister</u></strong> mit <strong><u>Namen</u></strong> ausgeben</p>
+          <p class="exercise-task">Die Anzahl der <strong><u>Bestellungen</u></strong> pro <strong><u>Versanddienstleister</u></strong><br>mit <strong><u>Namen</u></strong> ausgeben</p>
           <iframe class="sql-editor sql-editor-exercise" data-src="../sql-editor/index.html?er=0&amp;run=0&amp;q=--%20Aufgabe%201%3A%20Die%20Anzahl%20der%20Bestellungen%20pro%20Versanddienstleister%20mit%20Namen%20ausgeben%0A--%20Tipp%3A%20Die%20Namen%20stehen%20in%20der%20Tabelle%20Shippers%0A%0A&amp;loesung=SELECT%20s.ShipperName%2C%20COUNT%28%2A%29%20AS%20Bestellungen%0AFROM%20Orders%20o%0AJOIN%20Shippers%20s%0A%20%20ON%20o.ShipperID%20%3D%20s.ShipperID%0AGROUP%20BY%20s.ShipperName" title="SQL-Editor für Aufgabe 1"></iframe>
           <p class="editor-print-hint">Interaktiver SQL-Editor auf der Kursseite:<br><span class="nowrap">markusschanta.github.io/fhwien-dga-2026/sql-editor/</span></p>
         </section>
         <section data-state="no-header" id="join-uebung-2">
           <h2>Übung: <code class="hljs-keyword">JOIN</code> <span class="exercise-count">2/3</span></h2>
-          <p class="exercise-task">Die Anzahl der <strong><u>Bestellungen</u></strong> pro <strong><u>Kunde</u></strong> mit <strong><u>Kundennamen</u></strong> ausgeben, die meisten zuerst</p>
+          <p class="exercise-task">Die Anzahl der <strong><u>Bestellungen</u></strong> pro <strong><u>Kunde</u></strong><br>mit <strong><u>Kundennamen</u></strong> ausgeben, die meisten zuerst</p>
           <iframe class="sql-editor sql-editor-exercise" data-src="../sql-editor/index.html?er=0&amp;run=0&amp;q=--%20Aufgabe%202%3A%20Die%20Anzahl%20der%20Bestellungen%20pro%20Kunde%20mit%20Kundennamen%20ausgeben%2C%20die%20meisten%20zuerst%0A%0A&amp;loesung=SELECT%20c.CustomerName%2C%20COUNT%28%2A%29%20AS%20Bestellungen%0AFROM%20Orders%20o%0AJOIN%20Customers%20c%0A%20%20ON%20o.CustomerID%20%3D%20c.CustomerID%0AGROUP%20BY%20c.CustomerName%0AORDER%20BY%20Bestellungen%20DESC" title="SQL-Editor für Aufgabe 2"></iframe>
           <p class="editor-print-hint">Interaktiver SQL-Editor auf der Kursseite:<br><span class="nowrap">markusschanta.github.io/fhwien-dga-2026/sql-editor/</span></p>
         </section>
@@ -822,7 +822,7 @@
           </div>
           <ul>
             <li class="fragment">Im <code class="hljs-keyword">WHERE</code> keine Aggregatfunktionen (noch nicht gruppiert), dafür <code class="hljs-keyword">HAVING</code></li>
-            <li class="fragment">Ein Alias aus dem <code class="hljs-keyword">SELECT</code> geht im <code class="hljs-keyword">ORDER BY</code>, im <code class="hljs-keyword">WHERE</code> nicht</li>
+            <li class="fragment">Alias aus dem <code class="hljs-keyword">SELECT</code>: im <code class="hljs-keyword">ORDER BY</code> ja, im <code class="hljs-keyword">WHERE</code> nicht</li>
           </ul>
         </section>
       </section>
