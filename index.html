@@ -476,6 +476,75 @@
 
     footer a { color: inherit; }
 
+    /* Hinweisbox „Aktuell“ (blendet sich nach dem Abgabetag selbst aus, siehe Skript darunter) */
+
+    .aktuell {
+      margin: 0 0 32px;
+      padding: 20px 24px;
+      background: var(--accent-soft);
+      border-left: 6px solid var(--accent);
+      border-radius: 12px;
+    }
+
+    .aktuell[hidden] { display: none; }
+
+    .aktuell .kopf {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      margin: 0 0 4px;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .aktuell .rest {
+      padding: 1px 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--on-accent);
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+
+    .aktuell h2 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+    }
+
+    .aktuell p { margin: 0 0 14px; }
+
+    .aktuell .aktionen {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 20px;
+    }
+
+    .aktuell .knopf {
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .aktuell .knopf:hover,
+    .aktuell .knopf:focus-visible { filter: brightness(1.15); }
+
+    .aktuell .aktionen a:not(.knopf) { font-weight: 600; }
+
+    .unit .due {
+      margin: -4px 0 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
     /* Schmale Bildschirme */
 
     @media (max-width: 900px) {
@@ -509,10 +578,37 @@
       </div>
     </header>
 
+    <!-- Hinweisbox: Restzeit und Ausblenden ab dem Tag nach data-abgabe übernimmt das Skript direkt darunter. -->
+    <section class="aktuell" data-abgabe="2026-12-13" aria-labelledby="aktuell-titel">
+      <p class="kopf">Aktuell <span class="rest" hidden></span></p>
+      <h2 id="aktuell-titel">Gruppenübung 1: <span class="nowrap">SQL und Python</span></h2>
+      <p>Abgabe bis <strong>So. 13.12.2026</strong> über Moodle, eine Abgabe pro Gruppe.</p>
+      <div class="aktionen">
+        <a class="knopf" href="https://colab.research.google.com/github/markusschanta/fhwien-dga-2026/blob/main/assignments/Gruppen%C3%BCbung%201%20-%20Angabe.ipynb" target="_blank" rel="noopener">Angabe in Colab öffnen</a>
+        <a href="assignments/Gruppen%C3%BCbung%201%20-%20Angabe.ipynb" download>Angabe herunterladen (.ipynb)</a>
+      </div>
+    </section>
+    <script>
+      (function () {
+        document.querySelectorAll('.aktuell[data-abgabe]').forEach(function (box) {
+          var d = box.getAttribute('data-abgabe').split('-');
+          var abgabe = new Date(+d[0], +d[1] - 1, +d[2]);
+          var jetzt = new Date();
+          var heute = new Date(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate());
+          var tage = Math.round((abgabe - heute) / 86400000);
+          if (tage < 0) { box.hidden = true; return; }
+          var rest = box.querySelector('.rest');
+          rest.textContent = tage === 0 ? 'Abgabe heute' : tage === 1 ? 'noch 1 Tag' : 'noch ' + tage + ' Tage';
+          rest.hidden = false;
+        });
+      })();
+    </script>
+
     <nav aria-label="Inhalt">
       <a href="#syllabus">Syllabus</a>
       <a href="#kalender">Kalender</a>
       <a href="#materialien">Folien, Skripten &amp; Notebooks</a>
+      <a href="#gruppenuebungen">Gruppenübungen</a>
     </nav>
 
     <section id="syllabus">
@@ -645,7 +741,7 @@
           <h3>Abgaben &amp; Abgabegespräche</h3>
           <table class="dates">
             <tbody>
-              <tr><td>So. 13.12.2026</td><td>Abgabe Gruppenübung 1</td></tr>
+              <tr><td>So. 13.12.2026</td><td><a href="https://colab.research.google.com/github/markusschanta/fhwien-dga-2026/blob/main/assignments/Gruppen%C3%BCbung%201%20-%20Angabe.ipynb" target="_blank" rel="noopener">Abgabe Gruppenübung 1</a></td></tr>
               <tr><td>So. 10.01.2027</td><td>Abgabe Gruppenübung 2</td></tr>
               <tr><td>12.–14.01.2027</td><td>Abgabegespräche</td></tr>
               <tr><td>26.–28.01.2027</td><td>Abgabegespräche</td></tr>
@@ -712,6 +808,34 @@
               <span class="placeholder" data-tip="folgt demnächst">Folien (HTML)</span>
               <span class="placeholder" data-tip="folgt demnächst">Folien (PDF)</span>
               <span class="placeholder" data-tip="folgt demnächst">Notebook (Colab)</span>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="gruppenuebungen">
+      <h2>Gruppenübungen</h2>
+      <ol class="units">
+        <li class="unit">
+          <span class="num">1</span>
+          <div>
+            <h3>SQL und Python</h3>
+            <p class="due">Abgabe bis So. 13.12.2026 über Moodle</p>
+            <div class="links">
+              <a href="https://colab.research.google.com/github/markusschanta/fhwien-dga-2026/blob/main/assignments/Gruppen%C3%BCbung%201%20-%20Angabe.ipynb" target="_blank" rel="noopener">Angabe (Colab)</a>
+              <a href="assignments/Gruppen%C3%BCbung%201%20-%20Angabe.ipynb" download>Angabe (.ipynb)</a>
+            </div>
+          </div>
+        </li>
+        <li class="unit">
+          <span class="num">2</span>
+          <div>
+            <h3>pandas und Altair</h3>
+            <p class="due">Abgabe bis So. 10.01.2027 über Moodle</p>
+            <div class="links">
+              <span class="placeholder" data-tip="folgt demnächst">Angabe (Colab)</span>
+              <span class="placeholder" data-tip="folgt demnächst">Angabe (.ipynb)</span>
             </div>
           </div>
         </li>
